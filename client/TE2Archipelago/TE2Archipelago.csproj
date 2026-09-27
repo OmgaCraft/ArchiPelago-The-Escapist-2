@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Unity 5.5 (Mono, profil .NET 3.5) : le plugin doit cibler net35. -->
+    <TargetFramework>net35</TargetFramework>
+    <AssemblyName>TE2Archipelago</AssemblyName>
+    <RootNamespace>TE2Archipelago</RootNamespace>
+    <Product>The Escapists 2 Archipelago</Product>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Copie MultiClient.Net, Newtonsoft.Json et websocket-sharp dans bin/ -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <RestoreAdditionalProjectSources>
+      https://api.nuget.org/v3/index.json;
+      https://nuget.bepinex.dev/v3/index.json
+    </RestoreAdditionalProjectSources>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Dossier d'installation du jeu : -p:GameDir="...", sinon variable d'environnement TE2_GAME_DIR,
+         sinon premier dossier Steam trouvé parmi les emplacements courants. -->
+    <GameDir Condition="'$(GameDir)' == '' and '$(TE2_GAME_DIR)' != ''">$(TE2_GAME_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\The Escapists 2')">C:\Program Files (x86)\Steam\steamapps\common\The Escapists 2</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' and Exists('D:\SteamApp\steamapps\common\The Escapists 2')">D:\SteamApp\steamapps\common\The Escapists 2</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' and Exists('D:\SteamLibrary\steamapps\common\The Escapists 2')">D:\SteamLibrary\steamapps\common\The Escapists 2</GameDir>
+    <GameManaged>$(GameDir)\TheEscapists2_Data\Managed</GameManaged>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" IncludeAssets="compile" />
+    <PackageReference Include="BepInEx.Analyzers" Version="1.0.8" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.1" />
+  </ItemGroup>
+
+  <!-- Références vers le jeu : jamais copiées ni redistribuées. -->
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(GameManaged)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManaged)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameManaged)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Photon3Unity3D">
+      <HintPath>$(GameManaged)\Photon3Unity3D.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Après le build : regroupe tout ce qu'il faut livrer dans dist/BepInEx/plugins/TE2Archipelago -->
+  <Target Name="PackagePlugin" AfterTargets="Build">
+    <PropertyGroup>
+      <PluginDist>$(MSBuildProjectDirectory)\..\..\dist\BepInEx\plugins\TE2Archipelago</PluginDist>
+    </PropertyGroup>
+    <ItemGroup>
+      <PluginFiles Include="$(OutDir)TE2Archipelago.dll;$(OutDir)Archipelago.MultiClient.Net.dll;$(OutDir)Newtonsoft.Json.dll;$(OutDir)websocket-sharp.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PluginFiles)" DestinationFolder="$(PluginDist)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
