@@ -46,7 +46,7 @@ Les points encore à confirmer sont listés dans [docs/RECHERCHE_JEU.md](docs/RE
 | Fonction | Mécanisme dans le jeu | Statut |
 |---|---|---|
 | Connexion, sauvegarde locale par slot | fenêtre IMGUI (F10), `BepInEx/config/TE2Archipelago/` | testé en jeu (serveur local) |
-| Connexion TLS 1.2 (archipelago.gg) | relais local BouncyCastle + vérification du certificat par Windows (`crypt32`) | testé hors jeu contre archipelago.gg, en jeu à confirmer |
+| Connexion TLS 1.2 (archipelago.gg) | relais local BouncyCastle + vérification du certificat par Windows (`crypt32`) | testé en jeu sur archipelago.gg |
 | Checks d'évasion | `EscapePrisonFunctionality.RPC_EscapePrison` | testé en jeu (Meet the Crew) ; table issue des textes du jeu |
 | Checks de bureaux (`<Prison> Desk N`) | `DeskInteraction.TryOpenDesk`, bureaux numérotés par position | testé en jeu (Rattlesnake : 37 trouvés / 38 attendus) |
 | Checks de métiers (quota atteint) | `JobsManager.RPC_IncrementQuotaAchieved` | écrit |
