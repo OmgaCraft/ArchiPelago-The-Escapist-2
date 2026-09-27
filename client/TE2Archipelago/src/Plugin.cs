@@ -30,6 +30,7 @@ namespace TE2Archipelago
         private ConfigEntry<string> m_Password;
         private ConfigEntry<bool> m_DeathLink;
         private ConfigEntry<bool> m_AutoConnect;
+        private ConfigEntry<bool> m_VerifyCertificate;
         private ConfigEntry<KeyCode> m_WindowKey;
         private ConfigEntry<KeyCode> m_DumpKey;
 
@@ -55,6 +56,9 @@ namespace TE2Archipelago
             m_Password = Config.Bind("Connexion", "MotDePasse", string.Empty, "Mot de passe de la room (vide si aucun).");
             m_DeathLink = Config.Bind("Options", "DeathLink", false, "Être assommé envoie un DeathLink ; un DeathLink reçu vous assomme.");
             m_AutoConnect = Config.Bind("Connexion", "ConnexionAuto", false, "Se connecter automatiquement au lancement du jeu avec les paramètres ci-dessus.");
+            m_VerifyCertificate = Config.Bind("Connexion", "VerifierCertificat", true, "Vérifier le certificat TLS du serveur (à ne désactiver que pour un serveur privé avec certificat auto-signé).");
+            Net.TlsRelay.LogInfo = message => Log.LogInfo(message);
+            Net.TlsRelay.LogWarning = message => Log.LogWarning(message);
             m_WindowKey = Config.Bind("Touches", "FenetreArchipelago", KeyCode.F10, "Affiche/masque la fenêtre de connexion.");
             m_DumpKey = Config.Bind("Touches", "DumpDonnees", KeyCode.F8, "Écrit les listes d'objets, recettes et bureaux dans BepInEx/config/TE2Archipelago.");
             m_ServerField = m_Server.Value;
@@ -77,7 +81,7 @@ namespace TE2Archipelago
             if (m_AutoConnect.Value)
             {
                 m_ShowWindow = false;
-                Client.Connect(m_Server.Value, m_Slot.Value, m_Password.Value, m_DeathLink.Value);
+                Client.Connect(m_Server.Value, m_Slot.Value, m_Password.Value, m_DeathLink.Value, m_VerifyCertificate.Value);
             }
         }
 
@@ -218,7 +222,7 @@ namespace TE2Archipelago
                     m_Server.Value = m_ServerField;
                     m_Slot.Value = m_SlotField;
                     m_Password.Value = m_PasswordField;
-                    Client.Connect(m_ServerField, m_SlotField, m_PasswordField, m_DeathLink.Value);
+                    Client.Connect(m_ServerField, m_SlotField, m_PasswordField, m_DeathLink.Value, m_VerifyCertificate.Value);
                 }
                 GUI.enabled = true;
                 if (!string.IsNullOrEmpty(Client.LastError))

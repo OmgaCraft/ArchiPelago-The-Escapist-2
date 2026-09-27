@@ -3,8 +3,8 @@
 Ce guide explique comment installer le mod, créer sa partie Archipelago et jouer.
 Pour compiler le mod vous-même, voir le [README](../README.md).
 
-> Le mod est en développement. Il a été testé en jeu sur un serveur Archipelago local ;
-> la connexion à un serveur public comme archipelago.gg n'a pas encore été vérifiée (voir [Dépannage](#dépannage)).
+> Le mod est en développement. Il a été testé en jeu sur un serveur Archipelago local.
+> Pour archipelago.gg, le mod passe par un relais TLS 1.2 intégré (voir [Dépannage](#dépannage)).
 
 ## Sommaire
 
@@ -26,7 +26,7 @@ Pour compiler le mod vous-même, voir le [README](../README.md).
   fichier `BepInEx_win_x86_5.4.23.x.zip`.
   The Escapists 2 est un jeu **32 bits** : la version x64 de BepInEx ne se charge pas.
 - **Les fichiers du mod**, sur la page *Releases* de ce dépôt :
-  - `TE2Archipelago` : le dossier du plugin (4 fichiers `.dll`) ;
+  - `TE2Archipelago` : le dossier du plugin (5 fichiers `.dll`) ;
   - `the_escapists_2.apworld` : la définition du jeu pour Archipelago.
 
   Si aucune version n'est encore publiée, le [README](../README.md#compiler) explique comment les produire.
@@ -40,7 +40,7 @@ Pour compiler le mod vous-même, voir le [README](../README.md).
 3. Lancez le jeu une fois, attendez le menu principal, puis quittez. BepInEx crée alors ses sous-dossiers
    (`BepInEx/plugins`, `BepInEx/config`) et un journal `BepInEx/LogOutput.log`.
 4. Copiez le dossier `TE2Archipelago` dans `BepInEx/plugins/`.
-   Résultat : `BepInEx/plugins/TE2Archipelago/TE2Archipelago.dll` (+ 3 autres `.dll`).
+   Résultat : `BepInEx/plugins/TE2Archipelago/TE2Archipelago.dll` (+ 4 autres `.dll`).
 5. Relancez le jeu. En haut à droite de l'écran doit apparaître **« AP : déconnecté [F10] »** :
    le mod est chargé.
 
@@ -218,8 +218,9 @@ quand l'un d'eux meurt, vous êtes assommé (seulement si vous êtes en prison).
 |---|---|
 | Pas de texte « AP » en haut à droite | BepInEx n'est pas chargé : vérifiez que c'est la version **x86** et que `winhttp.dll` est à côté de `TheEscapists2.exe`. Regardez `BepInEx/LogOutput.log` |
 | « Connexion refusée » | Nom de slot ou mot de passe incorrect |
-| « Connexion impossible » | Adresse ou port incorrect, ou room fermée |
-| `TLS handshake` dans le journal | Normal : le moteur du jeu (Unity 5.5) ne gère pas le chiffrement récent, le mod passe en connexion non chiffrée. Si un serveur public refuse ce mode, signalez-le |
+| « Connexion impossible : serveur injoignable » | Adresse ou port incorrect, ou room fermée (sur archipelago.gg, une room inactive se ferme : rouvrez sa page) |
+| « Connection timed out » avec archipelago.gg | Version du mod antérieure au relais TLS : mettez le plugin à jour (5 `.dll`, dont `BouncyCastle.Crypto.dll`) |
+| « certificat TLS refusé » | Le certificat du serveur n'est pas valide pour cette adresse. Pour un serveur privé avec certificat auto-signé uniquement : `VerifierCertificat = false` dans `fr.archipelago.te2.cfg` |
 | « Objets en attente » | Libérez une place dans l'inventaire ou le bureau |
 | « Objet inconnu du jeu, ignoré » | Le nom Archipelago ne correspond à aucun objet du jeu : appuyez sur F8, cherchez l'objet dans `dump_items.txt` et ajoutez une ligne `Nom Archipelago = nom d'asset` dans `BepInEx/config/TE2Archipelago/item_overrides.txt` |
 | Prison reçue mais toujours verrouillée | Faites défiler les prisons du menu *Campagne* pour rafraîchir l'affichage |

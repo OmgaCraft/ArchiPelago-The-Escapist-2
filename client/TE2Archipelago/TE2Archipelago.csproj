@@ -34,6 +34,8 @@
     <PackageReference Include="BepInEx.Analyzers" Version="1.0.8" PrivateAssets="all" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.1" />
+    <!-- TLS 1.2 en C# pur (le Mono de Unity 5.5 ne fait que TLS 1.0) : relais vers archipelago.gg -->
+    <PackageReference Include="BouncyCastle" Version="1.8.9" />
   </ItemGroup>
 
   <!-- Références vers le jeu : jamais copiées ni redistribuées. -->
@@ -66,7 +68,7 @@
       <PluginDist>$(MSBuildProjectDirectory)\..\..\dist\BepInEx\plugins\TE2Archipelago</PluginDist>
     </PropertyGroup>
     <ItemGroup>
-      <PluginFiles Include="$(OutDir)TE2Archipelago.dll;$(OutDir)Archipelago.MultiClient.Net.dll;$(OutDir)Newtonsoft.Json.dll;$(OutDir)websocket-sharp.dll" />
+      <PluginFiles Include="$(OutDir)TE2Archipelago.dll;$(OutDir)Archipelago.MultiClient.Net.dll;$(OutDir)Newtonsoft.Json.dll;$(OutDir)websocket-sharp.dll;$(OutDir)BouncyCastle.Crypto.dll" />
     </ItemGroup>
     <Copy SourceFiles="@(PluginFiles)" DestinationFolder="$(PluginDist)" SkipUnchangedFiles="true" />
   </Target>

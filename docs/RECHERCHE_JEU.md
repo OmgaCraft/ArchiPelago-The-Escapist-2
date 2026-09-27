@@ -9,8 +9,14 @@ Version analysée : build Steam de décembre 2024, **Unity 5.5.0p4, Mono (pas IL
 - `Archipelago.MultiClient.Net` 6.7.1 fournit une version net35 (avec `websocket-sharp` et `Newtonsoft.Json`).
 - `Assembly-CSharp` embarque sa propre copie de `Newtonsoft.Json` : le plugin évite d'utiliser Newtonsoft directement
   (ambiguïté de types à la compilation). La sauvegarde locale est un simple fichier texte.
-- Risque connu : le Mono de Unity 5.5 ne gère pas bien TLS 1.2. MultiClient essaie `wss://` puis `ws://`.
-  Si la connexion à un serveur public échoue, c'est la première piste à vérifier.
+- Le Mono de Unity 5.5 ne sait faire que TLS 1.0 : `wss://` échoue, et archipelago.gg refuse `ws://`
+  (« Connection timed out »). Le plugin ouvre donc un relais local (`src/Net/TlsRelay.cs`) : websocket-sharp parle en
+  clair à `127.0.0.1`, le relais chiffre en TLS 1.2 avec BouncyCastle 1.8.9 (dernière version compatible .NET 3.5 ;
+  suites ECDHE uniquement) et le certificat est vérifié par l'API Windows `crypt32` (chaîne, dates, nom d'hôte).
+  Un serveur sans TLS (serveur local) est détecté en moins de 200 ms et joint directement en `ws://`.
+- Avis de sécurité BouncyCastle 1.8.9 : CVE-2024-30171 vise le déchiffrement RSA côté serveur (et l'échange RSA est
+  désactivé) ; CVE-2024-30172 concerne Ed25519, non utilisé ; CVE-2024-29857 permet à un serveur malveillant de faire
+  tourner le processeur avec un certificat piégé (déni de service de la connexion uniquement).
 
 ## Points d'accroche utilisés
 

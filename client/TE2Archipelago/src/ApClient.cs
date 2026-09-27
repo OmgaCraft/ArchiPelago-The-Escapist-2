@@ -7,6 +7,7 @@ using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.MessageLog.Messages;
 using TE2Archipelago.Data;
+using TE2Archipelago.Net;
 
 namespace TE2Archipelago
 {
@@ -33,6 +34,7 @@ namespace TE2Archipelago
         public bool DeathLinkEnabled { get; private set; }
 
         private DeathLinkService m_DeathLink;
+        private volatile TlsRelay m_Relay;
         private readonly Dictionary<string, long> m_LocationIds = new Dictionary<string, long>();
 
         public bool IsConnected
@@ -40,7 +42,7 @@ namespace TE2Archipelago
             get { return State == ConnectionState.Connected && Session != null; }
         }
 
-        public void Connect(string server, string slot, string password, bool deathLink)
+        public void Connect(string server, string slot, string password, bool deathLink, bool verifyCertificate)
         {
             if (State == ConnectionState.Connecting)
             {
@@ -49,17 +51,17 @@ namespace TE2Archipelago
             Disconnect();
             State = ConnectionState.Connecting;
             LastError = null;
-            Thread thread = new Thread(() => ConnectWorker(server.Trim(), slot.Trim(), password, deathLink));
+            Thread thread = new Thread(() => ConnectWorker(server.Trim(), slot.Trim(), password, deathLink, verifyCertificate));
             thread.IsBackground = true;
             thread.Name = "TE2Archipelago-Connect";
             thread.Start();
         }
 
-        private void ConnectWorker(string server, string slot, string password, bool deathLink)
+        private void ConnectWorker(string server, string slot, string password, bool deathLink, bool verifyCertificate)
         {
             try
             {
-                ArchipelagoSession session = ArchipelagoSessionFactory.CreateSession(server);
+                ArchipelagoSession session = ArchipelagoSessionFactory.CreateSession(new Uri(ResolveEndpoint(server, verifyCertificate)));
                 session.Items.ItemReceived += helper =>
                 {
                     while (helper.Any())
@@ -76,6 +78,7 @@ namespace TE2Archipelago
 
                 if (!result.Successful)
                 {
+                    DisposeRelay();
                     LoginFailure failure = (LoginFailure)result;
                     string errors = failure.Errors != null && failure.Errors.Length > 0 ? string.Join(" / ", failure.Errors) : "raison inconnue";
                     Plugin.RunOnMainThread(() =>
@@ -92,6 +95,7 @@ namespace TE2Archipelago
             }
             catch (Exception e)
             {
+                DisposeRelay();
                 Plugin.RunOnMainThread(() =>
                 {
                     State = ConnectionState.Disconnected;
@@ -148,6 +152,7 @@ namespace TE2Archipelago
             State = ConnectionState.Disconnected;
             if (session == null)
             {
+                DisposeRelay();
                 return;
             }
             try
@@ -161,6 +166,86 @@ namespace TE2Archipelago
             catch (Exception e)
             {
                 Plugin.Log.LogWarning("Erreur à la déconnexion : " + e.Message);
+            }
+            DisposeRelay();
+        }
+
+        private void DisposeRelay()
+        {
+            TlsRelay relay = m_Relay;
+            m_Relay = null;
+            if (relay != null)
+            {
+                relay.Dispose();
+            }
+        }
+
+        /// <summary>
+        /// Adresse websocket à donner à MultiClient. Le Mono du jeu ne sait pas faire TLS 1.2 : si le serveur parle TLS
+        /// (archipelago.gg), on passe par un relais local BouncyCastle ; sinon (serveur local, ws://) connexion directe.
+        /// Un certificat refusé est une erreur : jamais de repli silencieux vers une connexion non chiffrée.
+        /// </summary>
+        private string ResolveEndpoint(string server, bool verifyCertificate)
+        {
+            string scheme;
+            string host;
+            int port;
+            ParseServer(server, out scheme, out host, out port);
+            string direct = "ws://" + host + ":" + port;
+            if (scheme == "ws")
+            {
+                return direct;
+            }
+            try
+            {
+                TlsRelay.Probe(host, port, verifyCertificate);
+            }
+            catch (TlsCertificateException)
+            {
+                throw;
+            }
+            catch (TimeoutException)
+            {
+                throw new Exception("serveur injoignable (" + host + ":" + port + ")");
+            }
+            catch (System.Net.Sockets.SocketException e)
+            {
+                throw new Exception("serveur injoignable (" + host + ":" + port + ") : " + e.Message);
+            }
+            catch (Exception e)
+            {
+                if (scheme == "wss")
+                {
+                    throw new Exception("le serveur n'accepte pas TLS : " + e.Message);
+                }
+                Plugin.Log.LogInfo("Pas de TLS sur " + host + ":" + port + ", connexion directe en ws://");
+                return direct;
+            }
+            TlsRelay relay = new TlsRelay(host, port, verifyCertificate);
+            relay.Start();
+            m_Relay = relay;
+            return relay.LocalUri;
+        }
+
+        private static void ParseServer(string server, out string scheme, out string host, out int port)
+        {
+            string rest = server.Trim();
+            scheme = null;
+            int schemeEnd = rest.IndexOf("://", StringComparison.Ordinal);
+            if (schemeEnd >= 0)
+            {
+                scheme = rest.Substring(0, schemeEnd).ToLowerInvariant();
+                rest = rest.Substring(schemeEnd + 3);
+            }
+            rest = rest.TrimEnd('/');
+            port = 38281;
+            host = rest;
+            int colon = rest.LastIndexOf(':');
+            int parsed;
+            if (colon > 0 && int.TryParse(rest.Substring(colon + 1), out parsed))
+            {
+                port = parsed;
+                host = rest.Substring(0, colon);
             }
         }
 
