@@ -621,6 +621,7 @@ namespace TE2Archipelago
             ItemResolver.ClearCache();
             m_LockedProductsDirty = true;
             Patches.DeskTracker.Reset();
+            DeskGuide.OnLevelChanged();
             ApplyStatsToPlayer();
             m_NextDeliveryTime = Time.realtimeSinceStartup + 3f;
             PrisonInfo prison = TE2Data.GetPrison(GameBridge.CurrentPrison);

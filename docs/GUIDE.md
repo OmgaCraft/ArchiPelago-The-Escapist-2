@@ -173,8 +173,16 @@ Les prisons hors Archipelago (DLC, tutoriel, prisons personnalisées) restent jo
 | S'évader | `Escape: <évasion> (<Prison>)` | Périmètre, évasions spéciales, évasions coop si activées |
 
 Les bureaux sont numérotés selon leur position sur la carte (par étage, puis de haut en bas, puis de gauche à droite).
-Pour savoir où se trouve le bureau N, appuyez sur **F8** dans la prison : le fichier
-`BepInEx/config/TE2Archipelago/dump_desks_<prison>.txt` liste chaque bureau avec sa position et son propriétaire.
+À chaque ouverture, le chat affiche son numéro (« Bureau 8 : check envoyé » ou « déjà visité »).
+
+**Guide des bureaux** : appuyez sur **F9** pour être guidé vers le bureau non visité le plus proche. Une flèche
+d'objectif (comme pour les quêtes) pointe vers lui, avec l'indicateur d'étage, et un bandeau en haut de l'écran
+donne la distance, la direction et l'étage (« Bureau 8 — 23 cases au nord-ouest — étage : Niveau 2 »). Une fois le
+bureau ouvert, le guide passe tout seul au suivant ; **F9** de nouveau pour arrêter. Dans la fenêtre **F10**, la
+section *Guide des bureaux* permet aussi de viser un numéro précis.
+
+Le fichier `BepInEx/config/TE2Archipelago/dump_desks_<prison>.txt` (touche **F8** en prison) liste chaque bureau avec
+sa position et son propriétaire.
 
 ### Ce que vous recevez
 

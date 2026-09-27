@@ -116,17 +116,18 @@ namespace TE2Archipelago.Patches
             {
                 return;
             }
-            if (!Plugin.State.CanSendChecksHere())
-            {
-                return;
-            }
             PrisonInfo prison = TE2Data.GetPrison(GameBridge.CurrentPrison);
             int index = DeskTracker.GetIndex(__instance);
-            if (prison == null || index <= 0 || index > prison.DeskCount)
+            if (prison == null || index <= 0 || index > prison.DeskCount || !Plugin.State.HasSlot)
             {
                 return;
             }
-            Plugin.State.SendLocation(prison.DeskLocation(index));
+            bool newCheck = Plugin.State.CanSendChecksHere() && !DeskGuide.IsDeskChecked(prison, index);
+            if (newCheck)
+            {
+                Plugin.State.SendLocation(prison.DeskLocation(index));
+            }
+            DeskGuide.OnDeskOpened(index, newCheck);
         }
     }
 

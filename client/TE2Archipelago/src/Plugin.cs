@@ -33,6 +33,8 @@ namespace TE2Archipelago
         private ConfigEntry<bool> m_VerifyCertificate;
         private ConfigEntry<KeyCode> m_WindowKey;
         private ConfigEntry<KeyCode> m_DumpKey;
+        private ConfigEntry<KeyCode> m_GuideKey;
+        private string m_GuideField = string.Empty;
 
         private bool m_ShowWindow = true;
         private Rect m_WindowRect = new Rect(20f, 60f, 380f, 10f);
@@ -61,6 +63,7 @@ namespace TE2Archipelago
             Net.TlsRelay.LogWarning = message => Log.LogWarning(message);
             m_WindowKey = Config.Bind("Touches", "FenetreArchipelago", KeyCode.F10, "Affiche/masque la fenêtre de connexion.");
             m_DumpKey = Config.Bind("Touches", "DumpDonnees", KeyCode.F8, "Écrit les listes d'objets, recettes et bureaux dans BepInEx/config/TE2Archipelago.");
+            m_GuideKey = Config.Bind("Touches", "GuideBureau", KeyCode.F9, "Guide vers le bureau non visité le plus proche (appuyer de nouveau pour arrêter).");
             m_ServerField = m_Server.Value;
             m_SlotField = m_Slot.Value;
             m_PasswordField = m_Password.Value;
@@ -153,6 +156,19 @@ namespace TE2Archipelago
             {
                 DataDumper.DumpAll();
             }
+            if (Input.GetKeyDown(m_GuideKey.Value))
+            {
+                if (DeskGuide.IsActive)
+                {
+                    DeskGuide.Stop();
+                    GameBridge.ShowChat("Guide arrêté.");
+                }
+                else
+                {
+                    DeskGuide.GuideToNearestUnchecked();
+                }
+            }
+            DeskGuide.Update();
         }
 
         public void PushOverlayMessage(string message)
@@ -167,6 +183,7 @@ namespace TE2Archipelago
         private void OnGUI()
         {
             DrawStatusLine();
+            DrawGuideLine();
             if (!GameBridge.IsInLevel)
             {
                 DrawOverlay();
@@ -187,6 +204,20 @@ namespace TE2Archipelago
                 default: status = "AP : déconnecté"; break;
             }
             GUI.Label(new Rect(Screen.width - 330f, 5f, 320f, 22f), status + "  [" + m_WindowKey.Value + "]");
+        }
+
+        private void DrawGuideLine()
+        {
+            if (!DeskGuide.IsActive || string.IsNullOrEmpty(DeskGuide.Status) || !GameBridge.IsInLevel)
+            {
+                return;
+            }
+            string text = DeskGuide.Status + "   [" + m_GuideKey.Value + " : arrêter]";
+            GUIStyle style = new GUIStyle(GUI.skin.box);
+            style.fontSize = 16;
+            style.alignment = TextAnchor.MiddleCenter;
+            Vector2 size = style.CalcSize(new GUIContent(text));
+            GUI.Box(new Rect((Screen.width - size.x) / 2f - 10f, 8f, size.x + 20f, size.y + 8f), text, style);
         }
 
         private void DrawOverlay()
@@ -239,6 +270,26 @@ namespace TE2Archipelago
                 {
                     GUILayout.Label(State.PendingDeliveryCount + " objet(s) en attente de livraison");
                 }
+                if (GameBridge.IsInLevel)
+                {
+                    GUILayout.Label("Guide des bureaux");
+                    GUILayout.BeginHorizontal();
+                    m_GuideField = GUILayout.TextField(m_GuideField ?? string.Empty, GUILayout.Width(50f));
+                    int deskNumber;
+                    if (GUILayout.Button("Guider") && int.TryParse(m_GuideField, out deskNumber))
+                    {
+                        DeskGuide.GuideTo(deskNumber);
+                    }
+                    if (GUILayout.Button("Plus proche (" + m_GuideKey.Value + ")"))
+                    {
+                        DeskGuide.GuideToNearestUnchecked();
+                    }
+                    if (DeskGuide.IsActive && GUILayout.Button("Arrêter"))
+                    {
+                        DeskGuide.Stop();
+                    }
+                    GUILayout.EndHorizontal();
+                }
                 GUILayout.BeginHorizontal();
                 m_CommandField = GUILayout.TextField(m_CommandField ?? string.Empty);
                 if (GUILayout.Button("Envoyer", GUILayout.Width(80f)) && !string.IsNullOrEmpty(m_CommandField))
@@ -252,7 +303,7 @@ namespace TE2Archipelago
                     Client.Disconnect();
                 }
             }
-            GUILayout.Label("F8 : dump des données du jeu");
+            GUILayout.Label(m_GuideKey.Value + " : guide vers le bureau non visité le plus proche · F8 : dump des données");
             GUI.DragWindow();
         }
     }

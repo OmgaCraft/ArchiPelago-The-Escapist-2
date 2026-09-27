@@ -94,7 +94,8 @@ puis générer normalement avec un YAML `game: The Escapists 2`.
 3. Copier le dossier `dist/BepInEx` dans le dossier du jeu.
 4. Lancer le jeu : la fenêtre Archipelago s'affiche (F10 pour la masquer). Saisir `serveur:port`, le nom du slot, et le mot de passe s'il y en a un.
 
-Touches : **F10** fenêtre de connexion, **F8** dump des données du jeu (objets, recettes, bureaux) dans `BepInEx/config/TE2Archipelago/`.
+Touches : **F10** fenêtre de connexion, **F9** guide vers le bureau non visité le plus proche (flèche d'objectif du jeu),
+**F8** dump des données du jeu (objets, recettes, bureaux) dans `BepInEx/config/TE2Archipelago/`.
 
 ## Règles appliquées par le client
 
