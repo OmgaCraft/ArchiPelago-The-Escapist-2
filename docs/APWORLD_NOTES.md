@@ -14,6 +14,12 @@
 - `slot_data` : ajout de `goal`, `prisons_required`, `multiplayer_escapes`.
 - `unique_escapes_required` monte jusqu'à 34 (21 évasions solo + 13 coop).
 
+- Prisons DLC (version 0.2.0) : 6 options, 6 objets *Prison Unlock* (IDs 56–61), 15 plans (IDs 62–76), locations par bloc de
+  1000 (11 à 16 : bureaux `+n`, solo `+100+n`, coop `+150+n`). `slot_data` contient maintenant la clé `blueprints`
+  (liste des plans de la partie) et les 6 options DLC. `Blueprint: Super Knuckle Duster` devient progression quand
+  Wicked Ward est activée. Le périmètre des DLC suit le tableur ; leurs évasions coop utilisent les outils du périmètre.
+  39 configurations générées (chaque DLC seule, toutes, avec coop, avec chaque fin) : toutes finissables.
+
 Tests : 5 configurations × 3 seeds générées sans erreur, toutes finissables.
 
 ## Relecture de l'APWorld d'origine

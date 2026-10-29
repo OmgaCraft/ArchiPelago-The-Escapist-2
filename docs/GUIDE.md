@@ -106,14 +106,24 @@ The Escapists 2:
 | `cougar_creek_railroad` | `true` / `false` | `true` | Cougar Creek Railroad (transport) |
 | `hms_orca` | `true` / `false` | `false` | H.M.S. Orca (transport) |
 | `air_force_con` | `true` / `false` | `false` | Air Force Con (transport) |
+| `glorious_regime` | `true` / `false` | `false` | Glorious Regime (DLC) |
+| `wicked_ward` | `true` / `false` | `false` | Wicked Ward (DLC) |
+| `santas_shakedown` | `true` / `false` | `false` | Santa's Shakedown (DLC) |
+| `big_top_breakout` | `true` / `false` | `false` | Big Top Breakout (DLC) |
+| `dungeons_and_duct_tape` | `true` / `false` | `false` | Dungeons & Duct Tape (DLC) |
+| `snow_way_out` | `true` / `false` | `false` | Snow Way Out (DLC) |
 | `strength_step` | 0 à 100 | 10 | Pas de la Force. **0** : Force au maximum dès le départ, pas de checks de Force |
 | `stamina_step` | 0 à 100 | 10 | Pas de la Vitesse (« Stamina » dans Archipelago, Cardio dans le jeu) |
 | `intellect_step` | 0 à 100 | 10 | Pas de l'Intellect |
 | `trap_chance` | 0 à 100 | 5 | % d'objets de remplissage remplacés par des pièges |
 | `goal` | `unique_escapes`, `different_prisons`, `complete_prisons` | `unique_escapes` | Condition de victoire (voir ci-dessous) |
-| `unique_escapes_required` | 0 à 34 | 1 | Nombre d'évasions différentes pour `unique_escapes` |
+| `unique_escapes_required` | 0 à 52 | 1 | Nombre d'évasions différentes pour `unique_escapes` |
 | `prisons_required` | 1 à 10 | 3 | Nombre de prisons pour `different_prisons` / `complete_prisons` |
 | `multiplayer_escapes` | `true` / `false` | `false` | Ajoute les évasions coop comme checks (13 au total) |
+
+Les prisons **DLC** ne doivent être activées que si vous possédez le DLC correspondant : elles ajoutent leurs bureaux,
+leurs évasions (périmètre + évasion solo, plus l'évasion coop si `multiplayer_escapes`) et leur objet *Prison Unlock*,
+ainsi que les plans que ces évasions demandent. Les métiers propres aux DLC ne sont pas encore des checks.
 
 Il faut au moins une prison activée. Les nombres trop grands sont ramenés au maximum possible
 (nombre de prisons activées, nombre d'évasions existantes).

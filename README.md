@@ -37,6 +37,14 @@ The Escapists 2:
   multiplayer_escapes: false
 ```
 
+## Prisons DLC
+
+Six options (`glorious_regime`, `wicked_ward`, `santas_shakedown`, `big_top_breakout`, `dungeons_and_duct_tape`,
+`snow_way_out`), désactivées par défaut : chacune ajoute la prison, ses bureaux, le périmètre, l'évasion solo (et la coop avec
+`multiplayer_escapes`), l'objet *Prison Unlock* et les plans demandés par le tableur (Cold Case, Grave Affair, Naughty List,
+Long Shot, Tis But A Scratch, It's Not A Toy). Les nombres de bureaux (38/31/28/37/52/30) sont lus dans les fichiers du jeu
+moins un bureau absent en solo ; **à confirmer en jeu** avec le dump F8. Pas encore de checks pour les métiers des DLC.
+
 ## État actuel
 
 Première partie de test jouée le 27/09/2026 sur un serveur local : connexion, livraison d'objets, checks de bureaux

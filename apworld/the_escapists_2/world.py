@@ -39,6 +39,14 @@ class TheEscapists2World(World):
         return items.get_random_filler_item_name(self)
 
     def fill_slot_data(self) -> Mapping[str, Any]:
-        # If you need access to the player's chosen options on the client side, there is a helper for that.
-        return self.options.as_dict("center_perks", "cougar_creek_railroad", "rattlesnake_springs", "kapow_camp", "hms_orca", "hmp_offshore", "fort_tundra", "area_17", "air_force_con", "uss_anomaly", "strength_step", "stamina_step", "intellect_step", "unique_escapes_required",
-                                    "goal", "prisons_required", "multiplayer_escapes")
+        slot_data = self.options.as_dict(
+            "center_perks", "cougar_creek_railroad", "rattlesnake_springs", "kapow_camp", "hms_orca", "hmp_offshore",
+            "fort_tundra", "area_17", "air_force_con", "uss_anomaly",
+            "glorious_regime", "wicked_ward", "santas_shakedown", "big_top_breakout", "dungeons_and_duct_tape", "snow_way_out",
+            "strength_step", "stamina_step", "intellect_step", "unique_escapes_required",
+            "goal", "prisons_required", "multiplayer_escapes")
+        # Blueprints that exist in this game: the client only locks the recipes of these.
+        pool = [item.name for item in self.multiworld.itempool if item.player == self.player]
+        pool += [item.name for item in self.multiworld.precollected_items[self.player]]
+        slot_data["blueprints"] = sorted({name for name in pool if name.startswith("Blueprint: ")})
+        return slot_data

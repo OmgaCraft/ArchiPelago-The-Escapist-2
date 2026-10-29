@@ -175,7 +175,8 @@ namespace TE2Archipelago
 
         public bool IsPrisonEnabled(PrisonInfo prison)
         {
-            return Client.GetSlotDataInt(prison.SlotDataKey, 1) != 0;
+            // Un seed sans la clé (APWorld antérieur) : les prisons DLC sont absentes, les autres présentes.
+            return Client.GetSlotDataInt(prison.SlotDataKey, prison.Dlc ? 0 : 1) != 0;
         }
 
         /// <summary>Le joueur a-t-il le droit de lancer cette prison ? (vrai hors Archipelago)</summary>

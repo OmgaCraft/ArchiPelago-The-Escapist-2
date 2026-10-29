@@ -61,6 +61,36 @@ class USSAnomaly(Toggle):
     display_name = "U.S.S. Anomaly"
     default = 0
 
+class GloriousRegime(Toggle):
+    """Enable Glorious Regime (DLC prison) in the item pool. You need the matching DLC."""
+    display_name = "Glorious Regime"
+    default = 0
+
+class WickedWard(Toggle):
+    """Enable Wicked Ward (DLC prison) in the item pool. You need the matching DLC."""
+    display_name = "Wicked Ward"
+    default = 0
+
+class SantasShakedown(Toggle):
+    """Enable Santa's Shakedown (DLC prison) in the item pool. You need the matching DLC."""
+    display_name = "Santa's Shakedown"
+    default = 0
+
+class BigTopBreakout(Toggle):
+    """Enable Big Top Breakout (DLC prison) in the item pool. You need the matching DLC."""
+    display_name = "Big Top Breakout"
+    default = 0
+
+class DungeonsAndDuctTape(Toggle):
+    """Enable Dungeons & Duct Tape (DLC prison) in the item pool. You need the matching DLC."""
+    display_name = "Dungeons & Duct Tape"
+    default = 0
+
+class SnowWayOut(Toggle):
+    """Enable Snow Way Out (DLC prison) in the item pool. You need the matching DLC."""
+    display_name = "Snow Way Out"
+    default = 0
+
 class StrengthStep(Range):
     """How often you will send out a check for increasing your strength.
         This also changes how many Progressive Strength items you will need to receive for specific checks.
@@ -101,7 +131,7 @@ class UniqueEscapesRequired(Range):
     display_name = "Unique Escapes Required"
     default = 1
     range_start = 0
-    range_end = 34
+    range_end = 52
 
 class Goal(Choice):
     """What you must do to finish your game.
@@ -141,6 +171,12 @@ class TheEscapists2Options(PerGameCommonOptions):
     area_17: Area17
     air_force_con: AirForceCon
     uss_anomaly: USSAnomaly
+    glorious_regime: GloriousRegime
+    wicked_ward: WickedWard
+    santas_shakedown: SantasShakedown
+    big_top_breakout: BigTopBreakout
+    dungeons_and_duct_tape: DungeonsAndDuctTape
+    snow_way_out: SnowWayOut
     strength_step: StrengthStep
     stamina_step: StaminaStep
     intellect_step: IntellectStep

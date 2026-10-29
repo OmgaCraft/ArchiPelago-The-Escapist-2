@@ -19,6 +19,8 @@ class Prison(NamedTuple):
     unlock: str
     transport: bool
     escapes: tuple[Escape, ...]
+    desks: int = 0   # > 0 : DLC prison, handled generically (desk count, id block)
+    block: int = 0
 
 
 # Escape lists come from the game's own milestone text (Text.Milestone.<Prison>.EscapeN).
@@ -78,6 +80,39 @@ PRISONS: tuple[Prison, ...] = (
         Escape("Escape: Regain Control (Air Force Con)", "AFC RC", True),
         Escape("Escape: Plane Sailing (Air Force Con)", "AFC PS", True),
     )),
+
+    # --- DLC prisons (each is an option, off by default). Desk counts come from the game's asset bundles minus the
+    # one desk that does not exist in a single-player game; they are verified in game with the F8 desk dump.
+    Prison("glorious_regime", "Glorious Regime", "Glorious Regime", "Glorious Regime Prison Unlock", False, (
+        Escape("Escape: Perimeter Breakout (Glorious Regime)", "GR PE", False),
+        Escape("Escape: Cold Case (Glorious Regime)", "GR CC", False),
+        Escape("Escape: Get To Da' Chopper (Glorious Regime)", "GR GDC", True),
+    ), 38, 11),
+    Prison("wicked_ward", "Wicked Ward", "Wicked Ward", "Wicked Ward Prison Unlock", False, (
+        Escape("Escape: Perimeter Breakout (Wicked Ward)", "WW PE", False),
+        Escape("Escape: A Grave Affair (Wicked Ward)", "WW AGA", False),
+        Escape("Escape: Monster Mash (Wicked Ward)", "WW MM", True),
+    ), 31, 12),
+    Prison("santas_shakedown", "Santas Shakedown", "Santa's Shakedown", "Santa's Shakedown Prison Unlock", False, (
+        Escape("Escape: Perimeter Breakout (Santa's Shakedown)", "SS PE", False),
+        Escape("Escape: Top Of The Naughty List (Santa's Shakedown)", "SS TNL", False),
+        Escape("Escape: It's Behind You (Santa's Shakedown)", "SS IBY", True),
+    ), 28, 13),
+    Prison("big_top_breakout", "Big Top Breakout", "Big Top Breakout", "Big Top Breakout Prison Unlock", False, (
+        Escape("Escape: Perimeter Breakout (Big Top Breakout)", "BT PE", False),
+        Escape("Escape: It's A Long Shot (Big Top Breakout)", "BT ALS", False),
+        Escape("Escape: Wind Up Merchant (Big Top Breakout)", "BT WUM", True),
+    ), 37, 14),
+    Prison("dungeons_and_duct_tape", "Dungeons And Duct Tape", "Dungeons & Duct Tape", "Dungeons & Duct Tape Prison Unlock", False, (
+        Escape("Escape: Perimeter Breakout (Dungeons & Duct Tape)", "DDT PE", False),
+        Escape("Escape: Tis But A Scratch (Dungeons & Duct Tape)", "DDT TBAS", False),
+        Escape("Escape: Siege The Day (Dungeons & Duct Tape)", "DDT STD", True),
+    ), 52, 15),
+    Prison("snow_way_out", "Snow Way Out", "Snow Way Out", "Snow Way Out Prison Unlock", False, (
+        Escape("Escape: Perimeter Breakout (Snow Way Out)", "SWO PE", False),
+        Escape("Escape: It's Not A Toy (Snow Way Out)", "SWO INAT", False),
+        Escape("Escape: Batteries Not Included (Snow Way Out)", "SWO BNI", True),
+    ), 30, 16),
 )
 
 # Location IDs for multiplayer escapes: prison block + 150 + n (solo escapes use + 100 + n).
@@ -106,3 +141,29 @@ def active_escapes(world: TheEscapists2World, prison: Prison) -> list[Escape]:
     """Escapes that exist as locations for this world (multiplayer ones only if enabled)."""
     include_multiplayer = bool(world.options.multiplayer_escapes)
     return [escape for escape in prison.escapes if include_multiplayer or not escape.multiplayer]
+
+
+def dlc_prisons() -> tuple[Prison, ...]:
+    return tuple(prison for prison in PRISONS if prison.desks)
+
+
+def regular_prisons(world: TheEscapists2World) -> list[Prison]:
+    """Enabled prisons that are not transport prisons (they have a gym, library and jobs)."""
+    return [prison for prison in enabled_prisons(world) if not prison.transport]
+
+
+def dlc_location_ids() -> dict[str, int]:
+    """IDs for every DLC escape (solo block + 100 + n, multiplayer block + 150 + n) and desk (block + n)."""
+    ids: dict[str, int] = {}
+    for prison in dlc_prisons():
+        solo = multi = 0
+        for escape in prison.escapes:
+            if escape.multiplayer:
+                multi += 1
+                ids[escape.location] = prison.block * 1000 + 150 + multi
+            else:
+                solo += 1
+                ids[escape.location] = prison.block * 1000 + 100 + solo
+        for i in range(1, prison.desks + 1):
+            ids[f"{prison.display} Desk {i}"] = prison.block * 1000 + i
+    return ids

@@ -3,6 +3,8 @@ from typing import TYPE_CHECKING
 
 from BaseClasses import Region
 
+from . import data
+
 if TYPE_CHECKING:
     from .world import TheEscapists2World
 
@@ -56,6 +58,10 @@ def create_all_regions(world: TheEscapists2World) -> None:
         TE2regions.append(newRegion)
 
 
+    for prison in data.dlc_prisons():
+        if getattr(world.options, prison.option):
+            TE2regions.append(Region(prison.region, world.player, world.multiworld))
+
     world.multiworld.regions += TE2regions
 
 def create_regions(world: TheEscapists2World) -> None:
@@ -103,3 +109,7 @@ def create_regions(world: TheEscapists2World) -> None:
     if world.options.air_force_con:
         air_force_con = world.get_region("Air Force Con")
         prison_select_menu.connect(air_force_con, "Menu to Air Force Con")
+
+    for prison in data.dlc_prisons():
+        if getattr(world.options, prison.option):
+            prison_select_menu.connect(world.get_region(prison.region), f"Menu to {prison.region}")

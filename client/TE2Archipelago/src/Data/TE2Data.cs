@@ -13,6 +13,7 @@ namespace TE2Archipelago.Data
         public string UnlockItem;
         public string SlotDataKey;
         public bool IsTransport;
+        public bool Dlc;
         public int DeskCount;
         public string PerimeterEscape;
 
@@ -38,6 +39,12 @@ namespace TE2Archipelago.Data
             new PrisonInfo { GameEnum = LevelScript.PRISON_ENUM.Transport_Train, ApName = "Cougar Creek Railroad", UnlockItem = "Cougar Creek Railroad Prison Unlock", SlotDataKey = "cougar_creek_railroad", IsTransport = true, DeskCount = 7 },
             new PrisonInfo { GameEnum = LevelScript.PRISON_ENUM.Transport_Boat, ApName = "H.M.S. Orca", UnlockItem = "H.M.S. Orca Prison Unlock", SlotDataKey = "hms_orca", IsTransport = true, DeskCount = 15 },
             new PrisonInfo { GameEnum = LevelScript.PRISON_ENUM.Transport_Plane, ApName = "Air Force Con", UnlockItem = "Air Force Con Prison Unlock", SlotDataKey = "air_force_con", IsTransport = true, DeskCount = 12 },
+            new PrisonInfo { GameEnum = LevelScript.PRISON_ENUM.Dictator, ApName = "Glorious Regime", UnlockItem = "Glorious Regime Prison Unlock", SlotDataKey = "glorious_regime", Dlc = true, DeskCount = 38, PerimeterEscape = "Escape: Perimeter Breakout (Glorious Regime)" },
+            new PrisonInfo { GameEnum = LevelScript.PRISON_ENUM.DLC02, ApName = "Wicked Ward", UnlockItem = "Wicked Ward Prison Unlock", SlotDataKey = "wicked_ward", Dlc = true, DeskCount = 31, PerimeterEscape = "Escape: Perimeter Breakout (Wicked Ward)" },
+            new PrisonInfo { GameEnum = LevelScript.PRISON_ENUM.DLC03, ApName = "Santa's Shakedown", UnlockItem = "Santa's Shakedown Prison Unlock", SlotDataKey = "santas_shakedown", Dlc = true, DeskCount = 28, PerimeterEscape = "Escape: Perimeter Breakout (Santa's Shakedown)" },
+            new PrisonInfo { GameEnum = LevelScript.PRISON_ENUM.DLC04, ApName = "Big Top Breakout", UnlockItem = "Big Top Breakout Prison Unlock", SlotDataKey = "big_top_breakout", Dlc = true, DeskCount = 37, PerimeterEscape = "Escape: Perimeter Breakout (Big Top Breakout)" },
+            new PrisonInfo { GameEnum = LevelScript.PRISON_ENUM.DLC05, ApName = "Dungeons & Duct Tape", UnlockItem = "Dungeons & Duct Tape Prison Unlock", SlotDataKey = "dungeons_and_duct_tape", Dlc = true, DeskCount = 52, PerimeterEscape = "Escape: Perimeter Breakout (Dungeons & Duct Tape)" },
+            new PrisonInfo { GameEnum = LevelScript.PRISON_ENUM.DLC06, ApName = "Snow Way Out", UnlockItem = "Snow Way Out Prison Unlock", SlotDataKey = "snow_way_out", Dlc = true, DeskCount = 30, PerimeterEscape = "Escape: Perimeter Breakout (Snow Way Out)" },
         };
 
         public static PrisonInfo GetPrison(LevelScript.PRISON_ENUM prison)
@@ -96,6 +103,19 @@ namespace TE2Archipelago.Data
             { Key(LevelScript.PRISON_ENUM.Transport_Plane, EscapeMethod.Parachute), "Escape: Plane Crazy (Air Force Con)" },
             { Key(LevelScript.PRISON_ENUM.Transport_Plane, EscapeMethod.TakeControlPlane), "Escape: Regain Control (Air Force Con)" },
             { Key(LevelScript.PRISON_ENUM.Transport_Plane, EscapeMethod.LifeRaft), "Escape: Plane Sailing (Air Force Con)" },
+            // DLC (noms officiels : EscapeMethods.* / Text.Milestone.DLC0x.* dans les textes du jeu)
+            { Key(LevelScript.PRISON_ENUM.Dictator, EscapeMethod.FeignDeath), "Escape: Cold Case (Glorious Regime)" },
+            { Key(LevelScript.PRISON_ENUM.Dictator, EscapeMethod.Dictator_StolenHelicopter), "Escape: Get To Da' Chopper (Glorious Regime)" },
+            { Key(LevelScript.PRISON_ENUM.DLC02, EscapeMethod.DLC02_Single), "Escape: A Grave Affair (Wicked Ward)" },
+            { Key(LevelScript.PRISON_ENUM.DLC02, EscapeMethod.DLC02_MultiPlayer), "Escape: Monster Mash (Wicked Ward)" },
+            { Key(LevelScript.PRISON_ENUM.DLC03, EscapeMethod.DLC03_Single), "Escape: Top Of The Naughty List (Santa's Shakedown)" },
+            { Key(LevelScript.PRISON_ENUM.DLC03, EscapeMethod.DLC03_Multi), "Escape: It's Behind You (Santa's Shakedown)" },
+            { Key(LevelScript.PRISON_ENUM.DLC04, EscapeMethod.DLC04_Single), "Escape: It's A Long Shot (Big Top Breakout)" },
+            { Key(LevelScript.PRISON_ENUM.DLC04, EscapeMethod.DLC04_Multi), "Escape: Wind Up Merchant (Big Top Breakout)" },
+            { Key(LevelScript.PRISON_ENUM.DLC05, EscapeMethod.DLC05_Single), "Escape: Tis But A Scratch (Dungeons & Duct Tape)" },
+            { Key(LevelScript.PRISON_ENUM.DLC05, EscapeMethod.DLC05_Multi), "Escape: Siege The Day (Dungeons & Duct Tape)" },
+            { Key(LevelScript.PRISON_ENUM.DLC06, EscapeMethod.DLC06_Single), "Escape: It's Not A Toy (Snow Way Out)" },
+            { Key(LevelScript.PRISON_ENUM.DLC06, EscapeMethod.DLC06_Multi), "Escape: Batteries Not Included (Snow Way Out)" },
         };
 
         private static int Key(LevelScript.PRISON_ENUM prison, EscapeMethod method)
@@ -185,6 +205,7 @@ namespace TE2Archipelago.Data
             "Blueprint: Super Metal Baton", "Blueprint: Super Knuckle Duster", "Blueprint: Super Whip",
             "Blueprint: Makeshift Stungun", "Blueprint: Gun Maker Kit", "Blueprint: Moulded Gun",
             "Blueprint: Fake Gun",
+            "Blueprint: Heart Rate Slower", "Blueprint: Infirmary Outfit", "Blueprint: Pretend Flower", "Blueprint: Padded Inmate Outfit", "Blueprint: Axe", "Blueprint: Mince Pie", "Blueprint: Letter To Santa", "Blueprint: Cardboard Box", "Blueprint: Makeshift Launcher", "Blueprint: Makeshift Helmet", "Blueprint: Makeshift Sword", "Blueprint: Makeshift Chest Plate", "Blueprint: Makeshift Greaves", "Blueprint: Makeshift Gauntlets", "Blueprint: Wooden Oar",
         };
     }
 }

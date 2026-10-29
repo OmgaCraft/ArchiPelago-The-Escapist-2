@@ -333,6 +333,9 @@ for i in range(1, 8): LOCATION_NAME_TO_ID[f"Cougar Creek Railroad Desk {i}"] = B
 for i in range(1, 16): LOCATION_NAME_TO_ID[f"H.M.S. Orca Desk {i}"] = BASE_LOCATION_ID + 9000 + i
 for i in range(1, 13): LOCATION_NAME_TO_ID[f"Air Force Con Desk {i}"] = BASE_LOCATION_ID + 10000 + i
 
+# --- DLC PRISONS (solo and multiplayer escapes, desks)
+for name, offset in data.dlc_location_ids().items(): LOCATION_NAME_TO_ID[name] = BASE_LOCATION_ID + offset
+
 # --- MULTIPLAYER ESCAPES (only created when multiplayer_escapes is on)
 for name, offset in data.MULTIPLAYER_ESCAPE_IDS.items(): LOCATION_NAME_TO_ID[name] = BASE_LOCATION_ID + offset
 
@@ -353,7 +356,7 @@ def create_regular_locations(world: TheEscapists2World) -> None:
     #Stats
     options = world.options
 
-    if options.center_perks or options.rattlesnake_springs or options.kapow_camp or options.hmp_offshore or options.fort_tundra or options.area_17 or options.uss_anomaly:
+    if data.regular_prisons(world):
         temp_locations = []
 
         increment = world.options.strength_step
@@ -485,6 +488,13 @@ def create_regular_locations(world: TheEscapists2World) -> None:
         for i in range (1, 13): temp_locations.append(f"Air Force Con Desk {i}")
         air_force_con_locations = get_location_names_with_ids(temp_locations)
         air_force_con.add_locations(air_force_con_locations, TheEscapists2Location)
+
+    # DLC prisons
+    for prison in data.dlc_prisons():
+        if getattr(world.options, prison.option):
+            names = [escape.location for escape in prison.escapes if not escape.multiplayer]
+            names += [f"{prison.display} Desk {i}" for i in range(1, prison.desks + 1)]
+            world.get_region(prison.region).add_locations(get_location_names_with_ids(names), TheEscapists2Location)
 
     # Multiplayer escapes
     if world.options.multiplayer_escapes:

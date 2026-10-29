@@ -72,6 +72,29 @@ ITEM_NAME_TO_ID = {
     "Blueprint: Moulded Gun": 50,
     "Blueprint: Fake Gun": 51,
 
+    # --- DLC PRISONS (unlocks 56-61, blueprints 62-76)
+    "Glorious Regime Prison Unlock": 56,
+    "Wicked Ward Prison Unlock": 57,
+    "Santa's Shakedown Prison Unlock": 58,
+    "Big Top Breakout Prison Unlock": 59,
+    "Dungeons & Duct Tape Prison Unlock": 60,
+    "Snow Way Out Prison Unlock": 61,
+    "Blueprint: Heart Rate Slower": 62,
+    "Blueprint: Infirmary Outfit": 63,
+    "Blueprint: Pretend Flower": 64,
+    "Blueprint: Padded Inmate Outfit": 65,
+    "Blueprint: Axe": 66,
+    "Blueprint: Mince Pie": 67,
+    "Blueprint: Letter To Santa": 68,
+    "Blueprint: Cardboard Box": 69,
+    "Blueprint: Makeshift Launcher": 70,
+    "Blueprint: Makeshift Helmet": 71,
+    "Blueprint: Makeshift Sword": 72,
+    "Blueprint: Makeshift Chest Plate": 73,
+    "Blueprint: Makeshift Greaves": 74,
+    "Blueprint: Makeshift Gauntlets": 75,
+    "Blueprint: Wooden Oar": 76,
+
     # --- PROGRESSIVE STATS - Start at 235
     "Progressive Strength": 235,
     "Progressive Stamina": 236,
@@ -162,6 +185,29 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Cougar Creek Railroad Prison Unlock": ItemClassification.progression,
     "H.M.S. Orca Prison Unlock": ItemClassification.progression,
     "Air Force Con Prison Unlock": ItemClassification.progression,
+
+    # --- DLC PRISONS
+    "Glorious Regime Prison Unlock": ItemClassification.progression,
+    "Wicked Ward Prison Unlock": ItemClassification.progression,
+    "Santa's Shakedown Prison Unlock": ItemClassification.progression,
+    "Big Top Breakout Prison Unlock": ItemClassification.progression,
+    "Dungeons & Duct Tape Prison Unlock": ItemClassification.progression,
+    "Snow Way Out Prison Unlock": ItemClassification.progression,
+    "Blueprint: Heart Rate Slower": ItemClassification.progression,
+    "Blueprint: Infirmary Outfit": ItemClassification.progression,
+    "Blueprint: Pretend Flower": ItemClassification.progression,
+    "Blueprint: Padded Inmate Outfit": ItemClassification.progression,
+    "Blueprint: Axe": ItemClassification.progression,
+    "Blueprint: Mince Pie": ItemClassification.progression,
+    "Blueprint: Letter To Santa": ItemClassification.progression,
+    "Blueprint: Cardboard Box": ItemClassification.progression,
+    "Blueprint: Makeshift Launcher": ItemClassification.progression,
+    "Blueprint: Makeshift Helmet": ItemClassification.progression,
+    "Blueprint: Makeshift Sword": ItemClassification.progression,
+    "Blueprint: Makeshift Chest Plate": ItemClassification.progression,
+    "Blueprint: Makeshift Greaves": ItemClassification.progression,
+    "Blueprint: Makeshift Gauntlets": ItemClassification.progression,
+    "Blueprint: Wooden Oar": ItemClassification.progression,
 
     # --- PROGRESSIVE STATS
     "Progressive Strength": ItemClassification.progression,
@@ -260,6 +306,8 @@ def get_random_filler_item_name(world: TheEscapists2World) -> str:
 
 def create_item_with_correct_classification(world: TheEscapists2World, name: str) -> TheEscapists2Item:
     classificaion = DEFAULT_ITEM_CLASSIFICATIONS[name]
+    if name == "Blueprint: Super Knuckle Duster" and world.options.wicked_ward:
+        classificaion = ItemClassification.progression  # required for A Grave Affair
     return TheEscapists2Item(name, classificaion, ITEM_NAME_TO_ID[name], world.player)
 
 def create_all_items(world: TheEscapists2World) -> None:
@@ -310,6 +358,29 @@ def create_all_items(world: TheEscapists2World) -> None:
 
     itempool.append(world.create_item("Blueprint: Contraband Pouch"))
 
+    # DLC prisons: unlock, escape blueprints, keys. They have a gym and a library, so they also need the perimeter tools.
+    from . import data
+    dlc_blueprints = {
+        "glorious_regime": ["Heart Rate Slower", "Infirmary Outfit", "Bed Dummy", "Grappling Hook"],
+        "wicked_ward": ["Pretend Flower", "Padded Inmate Outfit", "Axe", "Bed Dummy"],
+        "santas_shakedown": ["Mince Pie", "Pretend Carrot", "Letter To Santa"],
+        "big_top_breakout": ["Makeshift Launcher", "Makeshift Helmet", "Bed Dummy"],
+        "dungeons_and_duct_tape": ["Makeshift Sword", "Makeshift Helmet", "Makeshift Chest Plate", "Makeshift Greaves",
+                                   "Makeshift Gauntlets", "Grappling Hook", "Wooden Oar"],
+        "snow_way_out": ["Cardboard Box", "Bed Dummy", "Grappling Hook"],
+    }
+    dlc_wanted: list[str] = []
+    for prison in data.dlc_prisons():
+        if not getattr(world.options, prison.option):
+            continue
+        validPrisonUnlocks.append(prison.unlock)
+        for blueprint in dlc_blueprints[prison.option]:
+            dlc_wanted.append("Blueprint: " + blueprint)
+        if prison.option in ("wicked_ward", "snow_way_out"):
+            need_red_key = True
+        if prison.option == "big_top_breakout":
+            need_cyan_key = True
+
     if len(validPrisonUnlocks) != 0:
         generate_Stats = True
         for item in perimeter_escape_items:
@@ -332,6 +403,13 @@ def create_all_items(world: TheEscapists2World) -> None:
         itempool.append(world.create_item("Blueprint: Makeshift Harness"))
         itempool.append(world.create_item("Blueprint: Parachute"))
         itempool.append(world.create_item("Blueprint: Energy Module"))
+
+    # DLC blueprints are added last so that blueprints shared with transport prisons are not created twice.
+    present = {item.name for item in itempool}
+    for name in dlc_wanted:
+        if name not in present:
+            itempool.append(world.create_item(name))
+            present.add(name)
 
     if len(validPrisonUnlocks) == 0:
         raise OptionError("No prisons have been enabled. You must enable at least one prison")

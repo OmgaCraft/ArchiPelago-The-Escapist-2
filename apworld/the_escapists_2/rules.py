@@ -101,6 +101,8 @@ def build_escape_rules(world: TheEscapists2World) -> dict[str, Rule]:
     red_key = Has("Blueprint: Key Mould Red") & Has("Blueprint: Plastic Red Key")
     cyan_key = Has("Blueprint: Key Mould Cyan") & Has("Blueprint: Plastic Cyan Key")
     perimeter = can_do_perimeter_breakout(world)
+    # Sturdy tools reach 60 intellect; the Multitool needs 70 (rules of the original author).
+    sturdy_tool = ((Has("Blueprint: Sturdy Pickaxe") | Has("Blueprint: Sturdy Shovel")) & intellect(60)) | (Has("Blueprint: Multitool") & intellect(70))
 
     return {
         # Center Perks 2.0
@@ -134,6 +136,27 @@ def build_escape_rules(world: TheEscapists2World) -> dict[str, Rule]:
         # Air Force Con
         "Escape: Plane Crazy (Air Force Con)": Has("Blueprint: Makeshift Harness") & Has("Blueprint: Parachute") & intellect(30),
         "Escape: Passport To Freedom (Air Force Con)": Has("Blueprint: Energy Module") & intellect(60),
+
+        # DLC prisons (spreadsheet "Solo Unique" / "PB" columns). Intellect values are the recipes' own requirements.
+        "Escape: Perimeter Breakout (Glorious Regime)": (Has("Blueprint: Grappling Hook") & intellect(70)) | (Has("Blueprint: Bed Dummy") & (can_do_cut(world) | sturdy_tool)),
+        "Escape: Cold Case (Glorious Regime)": Has("Blueprint: Heart Rate Slower") & Has("Blueprint: Infirmary Outfit") & intellect(50),
+        "Escape: Perimeter Breakout (Wicked Ward)": Has("Blueprint: Bed Dummy") & perimeter,
+        "Escape: A Grave Affair (Wicked Ward)": Has("Blueprint: Pretend Flower") & Has("Blueprint: Padded Inmate Outfit") & Has("Blueprint: Axe") & red_key & Has("Blueprint: Flimsy Shovel") & Has("Blueprint: Super Knuckle Duster") & intellect(60),
+        "Escape: Perimeter Breakout (Santa's Shakedown)": sturdy_tool,
+        "Escape: Top Of The Naughty List (Santa's Shakedown)": Has("Blueprint: Mince Pie") & Has("Blueprint: Pretend Carrot") & Has("Blueprint: Letter To Santa") & intellect(40),
+        "Escape: Perimeter Breakout (Big Top Breakout)": Has("Blueprint: Bed Dummy") & (sturdy_tool | (cyan_key & Has("Blueprint: Lightweight Cutters") & intellect(50))),
+        "Escape: It's A Long Shot (Big Top Breakout)": Has("Blueprint: Makeshift Launcher") & Has("Blueprint: Makeshift Helmet") & intellect(60),
+        "Escape: Perimeter Breakout (Dungeons & Duct Tape)": sturdy_tool & Has("Blueprint: Wooden Oar"),
+        "Escape: Tis But A Scratch (Dungeons & Duct Tape)": Has("Blueprint: Makeshift Sword") & Has("Blueprint: Makeshift Helmet") & Has("Blueprint: Makeshift Chest Plate") & Has("Blueprint: Makeshift Greaves") & Has("Blueprint: Makeshift Gauntlets") & Has("Blueprint: Grappling Hook") & intellect(70),
+        "Escape: Perimeter Breakout (Snow Way Out)": Has("Blueprint: Bed Dummy") & (sturdy_tool | red_key | (Has("Blueprint: Grappling Hook") & intellect(70))),
+        "Escape: It's Not A Toy (Snow Way Out)": Has("Blueprint: Cardboard Box") & intellect(50),
+        # Multiplayer escapes of DLC prisons: not in the spreadsheet yet, perimeter tools as a placeholder.
+        "Escape: Get To Da' Chopper (Glorious Regime)": perimeter,
+        "Escape: Monster Mash (Wicked Ward)": perimeter,
+        "Escape: It's Behind You (Santa's Shakedown)": perimeter,
+        "Escape: Wind Up Merchant (Big Top Breakout)": perimeter,
+        "Escape: Siege The Day (Dungeons & Duct Tape)": perimeter,
+        "Escape: Batteries Not Included (Snow Way Out)": perimeter,
 
         # Multiplayer escapes. Requirements for regular prisons are not mapped yet (spreadsheet columns empty):
         # a working perimeter toolset is used as a placeholder until they are.
@@ -231,7 +254,7 @@ def set_all_location_rules(world: TheEscapists2World) -> None:
         world.set_rule(world.get_location("Job: Painting"), HasAny(CP2_Unlock, RSS_Unlock, FT_Unlock) & Has("Progressive Strength", items_for_40_strength) & Has("Progressive Intellect", items_for_30_intellect))
 
     options = world.options
-    if options.center_perks or options.rattlesnake_springs or options.kapow_camp or options.hmp_offshore or options.fort_tundra or options.area_17 or options.uss_anomaly:
+    if data.regular_prisons(world):
         temp_locations = []
 
         increment = world.options.strength_step
@@ -253,7 +276,7 @@ def set_all_location_rules(world: TheEscapists2World) -> None:
                 temp_locations.append(f"Intellect Stat: {i}")
 
         for i in range(0, len(temp_locations)):
-            world.set_rule(world.get_location(temp_locations[i]), HasAny(CP2_Unlock, RSS_Unlock, KAPOW_Unlock, HMPOFF_Unlock, FT_Unlock, A17_Unlock, USSA_Unlock))
+            world.set_rule(world.get_location(temp_locations[i]), HasAny(*[prison.unlock for prison in data.regular_prisons(world)]))
 
 def set_completion_condition(world: TheEscapists2World) -> None:
     prisons = data.enabled_prisons(world)
