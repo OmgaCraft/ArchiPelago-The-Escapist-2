@@ -12,6 +12,8 @@ détecter les checks, recevoir les objets et appliquer les verrous.
 ```
 apworld/the_escapists_2/  APWorld (Python) : items, locations, règles, options
 tools/build_apworld.py    empaquette l'APWorld en .apworld
+tools/build_poptracker.py génère le pack PopTracker à partir de l'APWorld
+poptracker/               pack PopTracker (logique, items, locations, carte)
 client/TE2Archipelago/    plugin C# (net35, Harmony)
 docs/                     notes de rétro-ingénierie et remarques sur l'APWorld
 dist/                     sortie du build : plugin à copier dans le jeu + the_escapists_2.apworld (générés)
@@ -36,6 +38,15 @@ The Escapists 2:
   prisons_required: 2
   multiplayer_escapes: false
 ```
+
+## PopTracker
+
+Le pack `poptracker/te2_archipelago_tracker` suit la partie en direct via Archipelago : prisons débloquées, plans,
+objets Progressive (avec les seuils de logique), et chaque location (évasions, bureaux, métiers, stats) avec son
+accessibilité. Il lit le `slot_data` : seules les prisons, évasions coop et stats de ta partie s'affichent.
+Installation : copier le dossier `te2_archipelago_tracker` (ou le zip de `dist/`) dans `packs/` de PopTracker, puis
+l'ouvrir, choisir *The Escapists 2* et se connecter au serveur avec le nom du slot. Les icônes sont des
+placeholders générés (initiales colorées). Régénération : `python tools/build_poptracker.py` (Pillow requis).
 
 ## Prisons DLC
 

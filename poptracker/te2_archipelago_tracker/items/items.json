@@ -1,0 +1,497 @@
+[
+  {
+    "name": "Center Perks 2.0 : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_center_perks.png",
+    "codes": "unlock_center_perks"
+  },
+  {
+    "name": "Rattlesnake Springs : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_rattlesnake_springs.png",
+    "codes": "unlock_rattlesnake_springs"
+  },
+  {
+    "name": "K.A.P.O.W Camp : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_kapow_camp.png",
+    "codes": "unlock_kapow_camp"
+  },
+  {
+    "name": "H.M.P. Offshore : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_hmp_offshore.png",
+    "codes": "unlock_hmp_offshore"
+  },
+  {
+    "name": "Fort Tundra : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_fort_tundra.png",
+    "codes": "unlock_fort_tundra"
+  },
+  {
+    "name": "Area 17 : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_area_17.png",
+    "codes": "unlock_area_17"
+  },
+  {
+    "name": "U.S.S. Anomaly : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_uss_anomaly.png",
+    "codes": "unlock_uss_anomaly"
+  },
+  {
+    "name": "Cougar Creek Railroad : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_cougar_creek_railroad.png",
+    "codes": "unlock_cougar_creek_railroad"
+  },
+  {
+    "name": "H.M.S. Orca : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_hms_orca.png",
+    "codes": "unlock_hms_orca"
+  },
+  {
+    "name": "Air Force Con : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_air_force_con.png",
+    "codes": "unlock_air_force_con"
+  },
+  {
+    "name": "Glorious Regime : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_glorious_regime.png",
+    "codes": "unlock_glorious_regime"
+  },
+  {
+    "name": "Wicked Ward : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_wicked_ward.png",
+    "codes": "unlock_wicked_ward"
+  },
+  {
+    "name": "Santa's Shakedown : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_santas_shakedown.png",
+    "codes": "unlock_santas_shakedown"
+  },
+  {
+    "name": "Big Top Breakout : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_big_top_breakout.png",
+    "codes": "unlock_big_top_breakout"
+  },
+  {
+    "name": "Dungeons & Duct Tape : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_dungeons_and_duct_tape.png",
+    "codes": "unlock_dungeons_and_duct_tape"
+  },
+  {
+    "name": "Snow Way Out : prison débloquée",
+    "type": "toggle",
+    "img": "images/items/unlock_snow_way_out.png",
+    "codes": "unlock_snow_way_out"
+  },
+  {
+    "name": "Progressive Strength",
+    "type": "consumable",
+    "allow_disabled": true,
+    "min_quantity": 0,
+    "max_quantity": 70,
+    "increment": 1,
+    "decrement": 1,
+    "initial_quantity": 0,
+    "img": "images/items/prog_strength.png",
+    "overlay_background": "#000000",
+    "codes": "prog_strength"
+  },
+  {
+    "name": "Progressive Stamina",
+    "type": "consumable",
+    "allow_disabled": true,
+    "min_quantity": 0,
+    "max_quantity": 70,
+    "increment": 1,
+    "decrement": 1,
+    "initial_quantity": 0,
+    "img": "images/items/prog_stamina.png",
+    "overlay_background": "#000000",
+    "codes": "prog_stamina"
+  },
+  {
+    "name": "Progressive Intellect",
+    "type": "consumable",
+    "allow_disabled": true,
+    "min_quantity": 0,
+    "max_quantity": 70,
+    "increment": 1,
+    "decrement": 1,
+    "initial_quantity": 0,
+    "img": "images/items/prog_intellect.png",
+    "overlay_background": "#000000",
+    "codes": "prog_intellect"
+  },
+  {
+    "name": "Axe",
+    "type": "toggle",
+    "img": "images/items/bp_axe.png",
+    "codes": "bp_axe"
+  },
+  {
+    "name": "Bed Dummy",
+    "type": "toggle",
+    "img": "images/items/bp_bed_dummy.png",
+    "codes": "bp_bed_dummy"
+  },
+  {
+    "name": "Breathable Trash Bag",
+    "type": "toggle",
+    "img": "images/items/bp_breathable_trash_bag.png",
+    "codes": "bp_breathable_trash_bag"
+  },
+  {
+    "name": "Cake",
+    "type": "toggle",
+    "img": "images/items/bp_cake.png",
+    "codes": "bp_cake"
+  },
+  {
+    "name": "Cardboard Box",
+    "type": "toggle",
+    "img": "images/items/bp_cardboard_box.png",
+    "codes": "bp_cardboard_box"
+  },
+  {
+    "name": "Complete Crossbow",
+    "type": "toggle",
+    "img": "images/items/bp_complete_crossbow.png",
+    "codes": "bp_complete_crossbow"
+  },
+  {
+    "name": "Contraband Pouch",
+    "type": "toggle",
+    "img": "images/items/bp_contraband_pouch.png",
+    "codes": "bp_contraband_pouch"
+  },
+  {
+    "name": "Durable Contraband Pouch",
+    "type": "toggle",
+    "img": "images/items/bp_durable_contraband_pouch.png",
+    "codes": "bp_durable_contraband_pouch"
+  },
+  {
+    "name": "Energy Module",
+    "type": "toggle",
+    "img": "images/items/bp_energy_module.png",
+    "codes": "bp_energy_module"
+  },
+  {
+    "name": "Fake Audio Equipment",
+    "type": "toggle",
+    "img": "images/items/bp_fake_audio_equipment.png",
+    "codes": "bp_fake_audio_equipment"
+  },
+  {
+    "name": "Fake Gun",
+    "type": "toggle",
+    "img": "images/items/bp_fake_gun.png",
+    "codes": "bp_fake_gun"
+  },
+  {
+    "name": "Fake Vent Cover",
+    "type": "toggle",
+    "img": "images/items/bp_fake_vent_cover.png",
+    "codes": "bp_fake_vent_cover"
+  },
+  {
+    "name": "Fake Wall Block",
+    "type": "toggle",
+    "img": "images/items/bp_fake_wall_block.png",
+    "codes": "bp_fake_wall_block"
+  },
+  {
+    "name": "Fishing Rod",
+    "type": "toggle",
+    "img": "images/items/bp_fishing_rod.png",
+    "codes": "bp_fishing_rod"
+  },
+  {
+    "name": "Flimsy Cutters",
+    "type": "toggle",
+    "img": "images/items/bp_flimsy_cutters.png",
+    "codes": "bp_flimsy_cutters"
+  },
+  {
+    "name": "Flimsy Pickaxe",
+    "type": "toggle",
+    "img": "images/items/bp_flimsy_pickaxe.png",
+    "codes": "bp_flimsy_pickaxe"
+  },
+  {
+    "name": "Flimsy Shovel",
+    "type": "toggle",
+    "img": "images/items/bp_flimsy_shovel.png",
+    "codes": "bp_flimsy_shovel"
+  },
+  {
+    "name": "Grappling Hook",
+    "type": "toggle",
+    "img": "images/items/bp_grappling_hook.png",
+    "codes": "bp_grappling_hook"
+  },
+  {
+    "name": "Guard Outfit",
+    "type": "toggle",
+    "img": "images/items/bp_guard_outfit.png",
+    "codes": "bp_guard_outfit"
+  },
+  {
+    "name": "Gun Maker Kit",
+    "type": "toggle",
+    "img": "images/items/bp_gun_maker_kit.png",
+    "codes": "bp_gun_maker_kit"
+  },
+  {
+    "name": "Heart Rate Slower",
+    "type": "toggle",
+    "img": "images/items/bp_heart_rate_slower.png",
+    "codes": "bp_heart_rate_slower"
+  },
+  {
+    "name": "Infirmary Outfit",
+    "type": "toggle",
+    "img": "images/items/bp_infirmary_outfit.png",
+    "codes": "bp_infirmary_outfit"
+  },
+  {
+    "name": "Key Mould Cyan",
+    "type": "toggle",
+    "img": "images/items/bp_key_mould_cyan.png",
+    "codes": "bp_key_mould_cyan"
+  },
+  {
+    "name": "Key Mould Red",
+    "type": "toggle",
+    "img": "images/items/bp_key_mould_red.png",
+    "codes": "bp_key_mould_red"
+  },
+  {
+    "name": "Letter To Santa",
+    "type": "toggle",
+    "img": "images/items/bp_letter_to_santa.png",
+    "codes": "bp_letter_to_santa"
+  },
+  {
+    "name": "Lightweight Cutters",
+    "type": "toggle",
+    "img": "images/items/bp_lightweight_cutters.png",
+    "codes": "bp_lightweight_cutters"
+  },
+  {
+    "name": "Lightweight Pickaxe",
+    "type": "toggle",
+    "img": "images/items/bp_lightweight_pickaxe.png",
+    "codes": "bp_lightweight_pickaxe"
+  },
+  {
+    "name": "Lightweight Shovel",
+    "type": "toggle",
+    "img": "images/items/bp_lightweight_shovel.png",
+    "codes": "bp_lightweight_shovel"
+  },
+  {
+    "name": "Makeshift Breathing Apparatus",
+    "type": "toggle",
+    "img": "images/items/bp_makeshift_breathing_apparatus.png",
+    "codes": "bp_makeshift_breathing_apparatus"
+  },
+  {
+    "name": "Makeshift Chest Plate",
+    "type": "toggle",
+    "img": "images/items/bp_makeshift_chest_plate.png",
+    "codes": "bp_makeshift_chest_plate"
+  },
+  {
+    "name": "Makeshift Gauntlets",
+    "type": "toggle",
+    "img": "images/items/bp_makeshift_gauntlets.png",
+    "codes": "bp_makeshift_gauntlets"
+  },
+  {
+    "name": "Makeshift Greaves",
+    "type": "toggle",
+    "img": "images/items/bp_makeshift_greaves.png",
+    "codes": "bp_makeshift_greaves"
+  },
+  {
+    "name": "Makeshift Harness",
+    "type": "toggle",
+    "img": "images/items/bp_makeshift_harness.png",
+    "codes": "bp_makeshift_harness"
+  },
+  {
+    "name": "Makeshift Helmet",
+    "type": "toggle",
+    "img": "images/items/bp_makeshift_helmet.png",
+    "codes": "bp_makeshift_helmet"
+  },
+  {
+    "name": "Makeshift Ladder",
+    "type": "toggle",
+    "img": "images/items/bp_makeshift_ladder.png",
+    "codes": "bp_makeshift_ladder"
+  },
+  {
+    "name": "Makeshift Launcher",
+    "type": "toggle",
+    "img": "images/items/bp_makeshift_launcher.png",
+    "codes": "bp_makeshift_launcher"
+  },
+  {
+    "name": "Makeshift Rocket Thruster",
+    "type": "toggle",
+    "img": "images/items/bp_makeshift_rocket_thruster.png",
+    "codes": "bp_makeshift_rocket_thruster"
+  },
+  {
+    "name": "Makeshift Stungun",
+    "type": "toggle",
+    "img": "images/items/bp_makeshift_stungun.png",
+    "codes": "bp_makeshift_stungun"
+  },
+  {
+    "name": "Makeshift Sword",
+    "type": "toggle",
+    "img": "images/items/bp_makeshift_sword.png",
+    "codes": "bp_makeshift_sword"
+  },
+  {
+    "name": "Mince Pie",
+    "type": "toggle",
+    "img": "images/items/bp_mince_pie.png",
+    "codes": "bp_mince_pie"
+  },
+  {
+    "name": "Moulded Gun",
+    "type": "toggle",
+    "img": "images/items/bp_moulded_gun.png",
+    "codes": "bp_moulded_gun"
+  },
+  {
+    "name": "Multitool",
+    "type": "toggle",
+    "img": "images/items/bp_multitool.png",
+    "codes": "bp_multitool"
+  },
+  {
+    "name": "Padded Inmate Outfit",
+    "type": "toggle",
+    "img": "images/items/bp_padded_inmate_outfit.png",
+    "codes": "bp_padded_inmate_outfit"
+  },
+  {
+    "name": "Parachute",
+    "type": "toggle",
+    "img": "images/items/bp_parachute.png",
+    "codes": "bp_parachute"
+  },
+  {
+    "name": "Plastic Cyan Key",
+    "type": "toggle",
+    "img": "images/items/bp_plastic_cyan_key.png",
+    "codes": "bp_plastic_cyan_key"
+  },
+  {
+    "name": "Plastic Red Key",
+    "type": "toggle",
+    "img": "images/items/bp_plastic_red_key.png",
+    "codes": "bp_plastic_red_key"
+  },
+  {
+    "name": "Pretend Carrot",
+    "type": "toggle",
+    "img": "images/items/bp_pretend_carrot.png",
+    "codes": "bp_pretend_carrot"
+  },
+  {
+    "name": "Pretend Flower",
+    "type": "toggle",
+    "img": "images/items/bp_pretend_flower.png",
+    "codes": "bp_pretend_flower"
+  },
+  {
+    "name": "Security Pass",
+    "type": "toggle",
+    "img": "images/items/bp_security_pass.png",
+    "codes": "bp_security_pass"
+  },
+  {
+    "name": "Sheet Rope",
+    "type": "toggle",
+    "img": "images/items/bp_sheet_rope.png",
+    "codes": "bp_sheet_rope"
+  },
+  {
+    "name": "Sturdy Cutters",
+    "type": "toggle",
+    "img": "images/items/bp_sturdy_cutters.png",
+    "codes": "bp_sturdy_cutters"
+  },
+  {
+    "name": "Sturdy Pickaxe",
+    "type": "toggle",
+    "img": "images/items/bp_sturdy_pickaxe.png",
+    "codes": "bp_sturdy_pickaxe"
+  },
+  {
+    "name": "Sturdy Shovel",
+    "type": "toggle",
+    "img": "images/items/bp_sturdy_shovel.png",
+    "codes": "bp_sturdy_shovel"
+  },
+  {
+    "name": "Super Knuckle Duster",
+    "type": "toggle",
+    "img": "images/items/bp_super_knuckle_duster.png",
+    "codes": "bp_super_knuckle_duster"
+  },
+  {
+    "name": "Super Metal Baton",
+    "type": "toggle",
+    "img": "images/items/bp_super_metal_baton.png",
+    "codes": "bp_super_metal_baton"
+  },
+  {
+    "name": "Super Whip",
+    "type": "toggle",
+    "img": "images/items/bp_super_whip.png",
+    "codes": "bp_super_whip"
+  },
+  {
+    "name": "Timber Brace",
+    "type": "toggle",
+    "img": "images/items/bp_timber_brace.png",
+    "codes": "bp_timber_brace"
+  },
+  {
+    "name": "Tool Handle",
+    "type": "toggle",
+    "img": "images/items/bp_tool_handle.png",
+    "codes": "bp_tool_handle"
+  },
+  {
+    "name": "Wooden Oar",
+    "type": "toggle",
+    "img": "images/items/bp_wooden_oar.png",
+    "codes": "bp_wooden_oar"
+  },
+  {
+    "name": "Partie Archipelago chargée",
+    "type": "toggle",
+    "img": "images/items/ap_loaded.png",
+    "codes": "ap_loaded"
+  }
+]
