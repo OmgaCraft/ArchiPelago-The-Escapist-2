@@ -321,8 +321,8 @@ LOCATION_NAME_TO_ID: Dict[str, int] = {
 # --- DESKS FOR EACH PRISON
 
 for i in range (1, 37): LOCATION_NAME_TO_ID[f"Center Perks 2.0 Desk {i}"] = BASE_LOCATION_ID + 1000 + i
-for i in range(1, 39): LOCATION_NAME_TO_ID[f"Rattlesnake Springs Desk {i}"] = BASE_LOCATION_ID + 2000 + i
-for i in range(1, 28): LOCATION_NAME_TO_ID[f"K.A.P.O.W Camp Desk {i}"] = BASE_LOCATION_ID + 3000 + i
+for i in range(1, 38): LOCATION_NAME_TO_ID[f"Rattlesnake Springs Desk {i}"] = BASE_LOCATION_ID + 2000 + i
+for i in range(1, 27): LOCATION_NAME_TO_ID[f"K.A.P.O.W Camp Desk {i}"] = BASE_LOCATION_ID + 3000 + i
 for i in range(1, 35): LOCATION_NAME_TO_ID[f"H.M.P. Offshore Desk {i}"] = BASE_LOCATION_ID + 4000 + i
 for i in range(1, 37): LOCATION_NAME_TO_ID[f"Fort Tundra Desk {i}"] = BASE_LOCATION_ID + 5000 + i
 for i in range(1, 34): LOCATION_NAME_TO_ID[f"Area 17 Desk {i}"] = BASE_LOCATION_ID + 6000 + i
@@ -429,14 +429,14 @@ def create_regular_locations(world: TheEscapists2World) -> None:
     if world.options.rattlesnake_springs:
         rattlesnake_springs = world.get_region("Rattlesnake Springs")
         temp_locations = ["Escape: Perimeter Breakout (Rattlesnake Springs)","Escape: Zip It Up (Rattlesnake Springs)"]
-        for i in range (1, 39): temp_locations.append(f"Rattlesnake Springs Desk {i}")
+        for i in range (1, 38): temp_locations.append(f"Rattlesnake Springs Desk {i}")
         rattlesnake_springs_locations = get_location_names_with_ids(temp_locations)
         rattlesnake_springs.add_locations(rattlesnake_springs_locations, TheEscapists2Location)
 
     if world.options.kapow_camp:
         kapow_camp = world.get_region("KAPOW Camp")
         temp_locations = [ "Escape: Perimeter Breakout (K.A.P.O.W Camp)", "Escape: Speed McQueen (K.A.P.O.W Camp)"]
-        for i in range (1, 28): temp_locations.append(f"K.A.P.O.W Camp Desk {i}")
+        for i in range (1, 27): temp_locations.append(f"K.A.P.O.W Camp Desk {i}")
         kapow_camp_locations = get_location_names_with_ids(temp_locations)
         kapow_camp.add_locations(kapow_camp_locations, TheEscapists2Location)
 

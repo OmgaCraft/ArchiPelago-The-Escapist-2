@@ -20,6 +20,10 @@
   Wicked Ward est activée. Le périmètre des DLC suit le tableur ; leurs évasions coop utilisent les outils du périmètre.
   39 configurations générées (chaque DLC seule, toutes, avec coop, avec chaque fin) : toutes finissables.
 
+- Comptes de bureaux corrigés d'après les relevés F8 en jeu : Rattlesnake Springs 38 -> 37 et K.A.P.O.W Camp 27 -> 26
+  (les bureaux 38 et 27 n'existent pas). **Encore à confirmer par un relevé F8**, les fichiers du jeu donnant : U.S.S. Anomaly 27
+  (déclaré 28), H.M.P. Offshore 35 (34), Fort Tundra 38 (36), Cougar Creek Railroad 9 (7).
+
 Tests : 5 configurations × 3 seeds générées sans erreur, toutes finissables.
 
 ## Relecture de l'APWorld d'origine
