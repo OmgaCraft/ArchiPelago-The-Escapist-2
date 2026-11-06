@@ -90,6 +90,9 @@ The Escapists 2:
   unique_escapes_required: 4
   prisons_required: 2
   multiplayer_escapes: false
+
+  # DeathLink (optionnel)
+  death_link: false
 ```
 
 ### Toutes les options
@@ -120,6 +123,7 @@ The Escapists 2:
 | `unique_escapes_required` | 0 à 52 | 1 | Nombre d'évasions différentes pour `unique_escapes` |
 | `prisons_required` | 1 à 10 | 3 | Nombre de prisons pour `different_prisons` / `complete_prisons` |
 | `multiplayer_escapes` | `true` / `false` | `false` | Ajoute les évasions coop comme checks (13 au total) |
+| `death_link` | `true` / `false` | `false` | DeathLink : être assommé fait « mourir » les autres joueurs DeathLink, et inversement |
 
 Les prisons **DLC** ne doivent être activées que si vous possédez le DLC correspondant : elles ajoutent leurs bureaux,
 leurs évasions (périmètre + évasion solo, plus l'évasion coop si `multiplayer_escapes`) et leur objet *Prison Unlock*,
@@ -156,7 +160,7 @@ Le périmètre et les évasions spéciales comptent toujours. Les évasions **mu
    - **Serveur** : l'adresse de la room, par exemple `archipelago.gg:38281` ;
    - **Slot** : le `name` de votre YAML, exactement ;
    - **Mot de passe** : celui de la room, sinon laissez vide ;
-   - **DeathLink** : cochez si vous voulez en profiter (voir plus bas).
+   - **DeathLink** : déjà activé si votre YAML contient `death_link: true`; sinon vous pouvez le cocher ici (voir plus bas).
 3. Cliquez sur **Se connecter**. En haut à droite : « AP : connecté (MonPseudo) ».
 
 Ces réglages sont enregistrés dans `BepInEx/config/fr.archipelago.te2.cfg`.
@@ -227,7 +231,7 @@ vous validez les checks 40, 50, 60 et 70, mais votre Intellect réel reste plafo
 
 ### DeathLink
 
-Option **DeathLink** cochée : quand vous êtes assommé, tous les joueurs DeathLink de la partie « meurent » ;
+Option **DeathLink** activée (`death_link: true` dans le YAML, ou case cochée dans la fenêtre) : quand vous êtes assommé, tous les joueurs DeathLink de la partie « meurent » ;
 quand l'un d'eux meurt, vous êtes assommé (seulement si vous êtes en prison).
 
 ## Dépannage

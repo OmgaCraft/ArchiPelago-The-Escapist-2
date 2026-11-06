@@ -14,6 +14,7 @@
 - `slot_data` : ajout de `goal`, `prisons_required`, `multiplayer_escapes`.
 - `unique_escapes_required` monte jusqu'à 34 (21 évasions solo + 13 coop).
 
+- DeathLink (version 0.2.1) : option standard `death_link` du YAML, transmise dans le `slot_data` ; le client l'applique automatiquement (la case de la fenêtre F10 reste utilisable en plus).
 - Prisons DLC (version 0.2.0) : 6 options, 6 objets *Prison Unlock* (IDs 56–61), 15 plans (IDs 62–76), locations par bloc de
   1000 (11 à 16 : bureaux `+n`, solo `+100+n`, coop `+150+n`). `slot_data` contient maintenant la clé `blueprints`
   (liste des plans de la partie) et les 6 options DLC. `Blueprint: Super Knuckle Duster` devient progression quand

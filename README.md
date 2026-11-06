@@ -69,7 +69,7 @@ Les points encore à confirmer sont listés dans [docs/RECHERCHE_JEU.md](docs/RE
 | Objets reçus → inventaire, sinon bureau | `ItemManager.AssignItemRPC` + `ItemContainer.AddItemRPC` | testé en jeu (y compris inventaire plein) |
 | Pièges (chaleur max, confinement, fouille, lâcher l'objet) | `SetHeat`, `SolitaryManager.TriggerLockdown`, garde envoyé au bureau, `DropEquipedItem` | Butterfingers testé en jeu, autres écrits |
 | Messages dans le fil de discussion | `HUDMenuFlow` → `ChatFeedHUD.AddFeedMessage` | écrit |
-| DeathLink (être assommé) | `Player.SetIsKnockedOut` / `Character.DamageSelf` | écrit, option client |
+| DeathLink (être assommé) | `Player.SetIsKnockedOut` / `Character.DamageSelf` | écrit ; option `death_link` du YAML (ou case de la fenêtre F10) |
 | Objectif (3 fins au choix) | locations `Escape: …` validées, regroupées par prison | écrit, générations testées |
 
 ## Compiler
@@ -128,6 +128,5 @@ Touches : **F10** fenêtre de connexion, **F9** guide vers le bureau non visité
    et la connexion à un serveur public (archipelago.gg).
 2. Dumps F8 dans chaque prison pour fixer les correspondances d'objets (`item_overrides.txt`) et le nombre de bureaux.
 3. Prérequis réels des évasions coop des prisons normales (provisoirement : outils du périmètre).
-4. Ajouter au `slot_data` la liste des plans présents dans la partie, et une option DeathLink côté YAML
-   (voir [docs/APWORLD_NOTES.md](docs/APWORLD_NOTES.md)).
+4. Tester DeathLink en jeu à deux joueurs.
 5. Fonctions prévues par le tableur : craftsanity, faveurs, achats aux détenus, prisons DLC, objets Archipelago cachés dans les bureaux.

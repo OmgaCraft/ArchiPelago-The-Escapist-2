@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from Options import Choice, Toggle, PerGameCommonOptions, Range
+from Options import Choice, DeathLink, Toggle, PerGameCommonOptions, Range
 
 
 class CenterPerks(Toggle):
@@ -185,3 +185,4 @@ class TheEscapists2Options(PerGameCommonOptions):
     goal: Goal
     prisons_required: PrisonsRequired
     multiplayer_escapes: MultiplayerEscapes
+    death_link: DeathLink

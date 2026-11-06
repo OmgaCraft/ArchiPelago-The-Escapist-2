@@ -44,7 +44,7 @@ class TheEscapists2World(World):
             "fort_tundra", "area_17", "air_force_con", "uss_anomaly",
             "glorious_regime", "wicked_ward", "santas_shakedown", "big_top_breakout", "dungeons_and_duct_tape", "snow_way_out",
             "strength_step", "stamina_step", "intellect_step", "unique_escapes_required",
-            "goal", "prisons_required", "multiplayer_escapes")
+            "goal", "prisons_required", "multiplayer_escapes", "death_link")
         # Blueprints that exist in this game: the client only locks the recipes of these.
         pool = [item.name for item in self.multiworld.itempool if item.player == self.player]
         pool += [item.name for item in self.multiworld.precollected_items[self.player]]
