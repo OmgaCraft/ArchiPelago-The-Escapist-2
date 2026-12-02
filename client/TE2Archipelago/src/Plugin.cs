@@ -180,8 +180,11 @@ namespace TE2Archipelago
             }
         }
 
+        private Vector2 m_PrisonScroll;
+
         private void OnGUI()
         {
+            Ui.Build();
             DrawStatusLine();
             DrawGuideLine();
             if (!GameBridge.IsInLevel)
@@ -190,20 +193,46 @@ namespace TE2Archipelago
             }
             if (m_ShowWindow)
             {
-                m_WindowRect = GUILayout.Window(0x7E2A, m_WindowRect, DrawWindow, "Archipelago – The Escapists 2");
+                m_WindowRect = GUILayout.Window(0x7E2A, m_WindowRect, DrawWindow, GUIContent.none, Ui.Window, GUILayout.Width(450f));
+            }
+        }
+
+        private static void StatusPill(out string text, out Color color)
+        {
+            switch (Client.State)
+            {
+                case ApClient.ConnectionState.Connected:
+                    text = "Connecté";
+                    color = Ui.Good;
+                    break;
+                case ApClient.ConnectionState.Connecting:
+                    text = "Connexion…";
+                    color = Ui.Warn;
+                    break;
+                default:
+                    text = "Déconnecté";
+                    color = Ui.Bad;
+                    break;
             }
         }
 
         private void DrawStatusLine()
         {
             string status;
-            switch (Client.State)
+            Color dot;
+            StatusPill(out status, out dot);
+            string label = Ui.Colored("●", dot) + " " + status;
+            if (Client.IsConnected)
             {
-                case ApClient.ConnectionState.Connected: status = "AP : connecté (" + Client.SlotName + ")"; break;
-                case ApClient.ConnectionState.Connecting: status = "AP : connexion…"; break;
-                default: status = "AP : déconnecté"; break;
+                label += "  ·  " + Client.SlotName;
+                if (State.PrisonSummaries != null && State.PrisonSummaries.Count > 0)
+                {
+                    label += "  ·  " + Ui.Colored("évadé de " + State.PrisonsEscapedCount + "/" + State.PrisonSummaries.Count, Ui.Good);
+                }
             }
-            GUI.Label(new Rect(Screen.width - 330f, 5f, 320f, 22f), status + "  [" + m_WindowKey.Value + "]");
+            label += "   " + Ui.Colored("[" + m_WindowKey.Value + "]", Ui.Muted);
+            Vector2 size = Ui.Pill.CalcSize(new GUIContent(label));
+            GUI.Box(new Rect(Screen.width - size.x - 28f, 8f, size.x + 20f, 28f), label, Ui.Pill);
         }
 
         private void DrawGuideLine()
@@ -212,99 +241,174 @@ namespace TE2Archipelago
             {
                 return;
             }
-            string text = DeskGuide.Status + "   [" + m_GuideKey.Value + " : arrêter]";
-            GUIStyle style = new GUIStyle(GUI.skin.box);
-            style.fontSize = 16;
-            style.alignment = TextAnchor.MiddleCenter;
-            Vector2 size = style.CalcSize(new GUIContent(text));
-            GUI.Box(new Rect((Screen.width - size.x) / 2f - 10f, 8f, size.x + 20f, size.y + 8f), text, style);
+            string text = DeskGuide.Status + "   " + Ui.Colored("[" + m_GuideKey.Value + " : arrêter]", Ui.Muted);
+            Vector2 size = Ui.Banner.CalcSize(new GUIContent(text));
+            GUI.Box(new Rect((Screen.width - size.x) / 2f - 14f, 46f, size.x + 28f, size.y + 10f), text, Ui.Banner);
         }
 
         private void DrawOverlay()
         {
             float now = Time.realtimeSinceStartup;
             m_Overlay.RemoveAll(entry => entry.Key < now);
-            float y = Screen.height - 30f - m_Overlay.Count * 22f;
-            foreach (KeyValuePair<float, string> entry in m_Overlay)
+            float y = Screen.height - 24f;
+            for (int i = m_Overlay.Count - 1; i >= 0; i--)
             {
-                GUI.Label(new Rect(20f, y, Screen.width - 40f, 22f), entry.Value);
-                y += 22f;
+                string text = m_Overlay[i].Value;
+                Vector2 size = Ui.Toast.CalcSize(new GUIContent(text));
+                y -= size.y + 10f;
+                GUI.Box(new Rect(20f, y, Mathf.Min(size.x + 24f, Screen.width - 40f), size.y + 8f), text, Ui.Toast);
+                y -= 4f;
             }
         }
 
         private void DrawWindow(int id)
         {
-            bool connected = Client.IsConnected;
-            GUI.enabled = !connected && Client.State != ApClient.ConnectionState.Connecting;
-            GUILayout.Label("Serveur");
-            m_ServerField = GUILayout.TextField(m_ServerField ?? string.Empty);
-            GUILayout.Label("Slot");
-            m_SlotField = GUILayout.TextField(m_SlotField ?? string.Empty);
-            GUILayout.Label("Mot de passe");
-            m_PasswordField = GUILayout.PasswordField(m_PasswordField ?? string.Empty, '*');
-            m_DeathLink.Value = GUILayout.Toggle(m_DeathLink.Value, " DeathLink");
-            GUI.enabled = true;
+            string status;
+            Color dot;
+            StatusPill(out status, out dot);
+            GUILayout.BeginHorizontal();
+            GUILayout.Label("ARCHIPELAGO", Ui.Title);
+            GUILayout.Label(Ui.Colored("The Escapists 2", Ui.Muted), Ui.Label);
+            GUILayout.FlexibleSpace();
+            GUILayout.Label(Ui.Colored("●", dot) + " " + status, Ui.Label);
+            GUILayout.EndHorizontal();
+            GUILayout.Space(6f);
 
-            if (!connected)
+            if (Client.IsConnected)
             {
-                GUI.enabled = Client.State != ApClient.ConnectionState.Connecting;
-                if (GUILayout.Button(Client.State == ApClient.ConnectionState.Connecting ? "Connexion…" : "Se connecter"))
-                {
-                    m_Server.Value = m_ServerField;
-                    m_Slot.Value = m_SlotField;
-                    m_Password.Value = m_PasswordField;
-                    Client.Connect(m_ServerField, m_SlotField, m_PasswordField, m_DeathLink.Value, m_VerifyCertificate.Value);
-                }
-                GUI.enabled = true;
-                if (!string.IsNullOrEmpty(Client.LastError))
-                {
-                    GUILayout.Label("Erreur : " + Client.LastError);
-                }
+                DrawGameSection();
             }
             else
             {
-                GUILayout.Label("Objectif : " + State.LastGoalProgress.Describe());
-                GUILayout.Label("Prisons : " + string.Join(", ", new List<string>(State.UnlockedPrisonNames()).ToArray()));
-                GUILayout.Label(State.DescribeStats());
-                if (State.PendingDeliveryCount > 0)
-                {
-                    GUILayout.Label(State.PendingDeliveryCount + " objet(s) en attente de livraison");
-                }
-                if (GameBridge.IsInLevel)
-                {
-                    GUILayout.Label("Guide des bureaux");
-                    GUILayout.BeginHorizontal();
-                    m_GuideField = GUILayout.TextField(m_GuideField ?? string.Empty, GUILayout.Width(50f));
-                    int deskNumber;
-                    if (GUILayout.Button("Guider") && int.TryParse(m_GuideField, out deskNumber))
-                    {
-                        DeskGuide.GuideTo(deskNumber);
-                    }
-                    if (GUILayout.Button("Plus proche (" + m_GuideKey.Value + ")"))
-                    {
-                        DeskGuide.GuideToNearestUnchecked();
-                    }
-                    if (DeskGuide.IsActive && GUILayout.Button("Arrêter"))
-                    {
-                        DeskGuide.Stop();
-                    }
-                    GUILayout.EndHorizontal();
-                }
+                DrawConnectionForm();
+            }
+
+            GUILayout.Space(4f);
+            GUILayout.Label(Ui.Colored(m_GuideKey.Value + " guide des bureaux   ·   F8 relevé des données   ·   " + m_WindowKey.Value + " masquer", Ui.Muted), Ui.Small);
+            GUI.DragWindow(new Rect(0f, 0f, 10000f, 44f));
+        }
+
+        private void DrawConnectionForm()
+        {
+            bool busy = Client.State == ApClient.ConnectionState.Connecting;
+            GUILayout.BeginVertical(Ui.CardBox);
+            GUI.enabled = !busy;
+            GUILayout.Label("SERVEUR", Ui.Heading);
+            m_ServerField = GUILayout.TextField(m_ServerField ?? string.Empty, Ui.Field);
+            GUILayout.Label("SLOT", Ui.Heading);
+            m_SlotField = GUILayout.TextField(m_SlotField ?? string.Empty, Ui.Field);
+            GUILayout.Label("MOT DE PASSE", Ui.Heading);
+            m_PasswordField = GUILayout.PasswordField(m_PasswordField ?? string.Empty, '*', Ui.Field);
+            GUILayout.Space(4f);
+            string deathLink = m_DeathLink.Value ? Ui.Colored("DeathLink : activé", Ui.Good) : Ui.Colored("DeathLink : désactivé", Ui.Muted);
+            if (GUILayout.Button(deathLink, Ui.Button))
+            {
+                m_DeathLink.Value = !m_DeathLink.Value;
+            }
+            GUI.enabled = true;
+            GUILayout.EndVertical();
+
+            GUI.enabled = !busy;
+            if (GUILayout.Button(busy ? "Connexion…" : "Se connecter", Ui.ButtonPrimary))
+            {
+                m_Server.Value = m_ServerField;
+                m_Slot.Value = m_SlotField;
+                m_Password.Value = m_PasswordField;
+                Client.Connect(m_ServerField, m_SlotField, m_PasswordField, m_DeathLink.Value, m_VerifyCertificate.Value);
+            }
+            GUI.enabled = true;
+            if (!string.IsNullOrEmpty(Client.LastError))
+            {
+                GUILayout.Label(Ui.Colored("Erreur : " + Client.LastError, Ui.Bad), Ui.Small);
+            }
+        }
+
+        private void DrawGameSection()
+        {
+            // Objectif
+            ApState.GoalProgress goal = State.LastGoalProgress;
+            GUILayout.BeginVertical(Ui.CardBox);
+            GUILayout.Label("OBJECTIF", Ui.Heading);
+            bool done = goal.Required > 0 && goal.Current >= goal.Required;
+            Ui.Bar(goal.Required > 0 ? (float)goal.Current / goal.Required : 0f, goal.Describe(), done ? Ui.Good : Ui.AccentDark, 24f);
+            GUILayout.EndVertical();
+
+            // Prisons : états et évasions faites
+            List<ApState.PrisonSummary> prisons = State.PrisonSummaries ?? new List<ApState.PrisonSummary>();
+            GUILayout.BeginVertical(Ui.CardBox);
+            GUILayout.Label("PRISONS  ·  ÉVADÉ DE " + State.PrisonsEscapedCount + " SUR " + prisons.Count, Ui.Heading);
+            m_PrisonScroll = GUILayout.BeginScrollView(m_PrisonScroll, GUILayout.Height(Mathf.Min(prisons.Count * 50f + 6f, 260f)));
+            foreach (ApState.PrisonSummary summary in prisons)
+            {
+                bool unlocked = State.IsPrisonAllowed(summary.Prison.GameEnum);
+                Color color = summary.Escaped ? Ui.Good : unlocked ? Ui.Info : Ui.Muted;
+                string state = summary.Escaped ? "Évadé" : unlocked ? "Débloquée" : "Verrouillée";
+                GUILayout.BeginVertical(Ui.Row);
                 GUILayout.BeginHorizontal();
-                m_CommandField = GUILayout.TextField(m_CommandField ?? string.Empty);
-                if (GUILayout.Button("Envoyer", GUILayout.Width(80f)) && !string.IsNullOrEmpty(m_CommandField))
+                Ui.Swatch(color);
+                GUILayout.Label(Ui.Colored(summary.Prison.ApName, unlocked || summary.Escaped ? Ui.Text : Ui.Muted), Ui.Label);
+                GUILayout.FlexibleSpace();
+                GUILayout.Label(Ui.Colored(state, color) + "   " + summary.Done + "/" + summary.Escapes.Count, Ui.Label);
+                GUILayout.EndHorizontal();
+                List<string> names = new List<string>();
+                foreach (KeyValuePair<string, bool> escape in summary.Escapes)
                 {
-                    Client.Session.Say(m_CommandField);
-                    m_CommandField = string.Empty;
+                    names.Add(escape.Value ? Ui.Colored("√ " + escape.Key, Ui.Good) : Ui.Colored(escape.Key, Ui.Muted));
+                }
+                GUILayout.Label(string.Join("  ·  ", names.ToArray()), Ui.Small);
+                GUILayout.EndVertical();
+            }
+            GUILayout.EndScrollView();
+            GUILayout.EndVertical();
+
+            // Stats
+            GUILayout.BeginVertical(Ui.CardBox);
+            GUILayout.Label("STATS  ·  actuelle / progression  ·  | = plafond", Ui.Heading);
+            Ui.StatBar("Force", State.RealValue(ApStat.Strength), State.TrainedValue(ApStat.Strength), State.GetCap(ApStat.Strength), Ui.Bad);
+            Ui.StatBar("Vitesse", State.RealValue(ApStat.Stamina), State.TrainedValue(ApStat.Stamina), State.GetCap(ApStat.Stamina), Ui.Warn);
+            Ui.StatBar("Intellect", State.RealValue(ApStat.Intellect), State.TrainedValue(ApStat.Intellect), State.GetCap(ApStat.Intellect), Ui.Info);
+            GUILayout.EndVertical();
+
+            if (State.PendingDeliveryCount > 0)
+            {
+                GUILayout.Label(Ui.Colored(State.PendingDeliveryCount + " objet(s) en attente de livraison", Ui.Warn), Ui.Label);
+            }
+
+            if (GameBridge.IsInLevel)
+            {
+                GUILayout.BeginVertical(Ui.CardBox);
+                GUILayout.Label("GUIDE DES BUREAUX", Ui.Heading);
+                GUILayout.BeginHorizontal();
+                m_GuideField = GUILayout.TextField(m_GuideField ?? string.Empty, Ui.Field, GUILayout.Width(56f));
+                int deskNumber;
+                if (GUILayout.Button("Guider", Ui.Button) && int.TryParse(m_GuideField, out deskNumber))
+                {
+                    DeskGuide.GuideTo(deskNumber);
+                }
+                if (GUILayout.Button("Plus proche", Ui.ButtonPrimary))
+                {
+                    DeskGuide.GuideToNearestUnchecked();
+                }
+                if (DeskGuide.IsActive && GUILayout.Button("Arrêter", Ui.Button))
+                {
+                    DeskGuide.Stop();
                 }
                 GUILayout.EndHorizontal();
-                if (GUILayout.Button("Se déconnecter"))
-                {
-                    Client.Disconnect();
-                }
+                GUILayout.EndVertical();
             }
-            GUILayout.Label(m_GuideKey.Value + " : guide vers le bureau non visité le plus proche · F8 : dump des données");
-            GUI.DragWindow();
+
+            GUILayout.BeginHorizontal();
+            m_CommandField = GUILayout.TextField(m_CommandField ?? string.Empty, Ui.Field);
+            if (GUILayout.Button("Envoyer", Ui.Button, GUILayout.Width(90f)) && !string.IsNullOrEmpty(m_CommandField))
+            {
+                Client.Session.Say(m_CommandField);
+                m_CommandField = string.Empty;
+            }
+            GUILayout.EndHorizontal();
+            if (GUILayout.Button("Se déconnecter", Ui.ButtonDanger))
+            {
+                Client.Disconnect();
+            }
         }
     }
 }

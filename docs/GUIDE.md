@@ -225,9 +225,15 @@ vous validez les checks 40, 50, 60 et 70, mais votre Intellect réel reste plafo
 
 - Les messages Archipelago s'affichent dans le fil de discussion du jeu, préfixés par **[AP]** :
   objets trouvés et reçus (avec l'expéditeur et la prison), pièges, évasions validées.
-- La fenêtre **F10** indique la progression vers l'objectif, les prisons débloquées, vos stats (progression / plafond)
-  et les objets en attente. Son champ de texte envoie des commandes au serveur, par exemple
-  `!hint Blueprint: Fake Audio Equipment`.
+- En haut à droite de l'écran, une pastille indique l'état de la connexion, votre slot et le nombre de prisons dont vous vous
+  êtes évadé (« évadé de 3/7 »).
+- La fenêtre **F10** (thème sombre) montre :
+  - l'**objectif** et sa barre de progression ;
+  - les **prisons de la partie**, chacune avec son état (*Évadé* en vert, *Débloquée* en bleu, *Verrouillée* en gris), le nombre
+    d'évasions réussies (« 2/3 ») et la liste de ses évasions, cochées quand elles sont faites ;
+  - les trois **stats** : la valeur actuelle (barre pleine), la progression d'entraînement (barre pâle) et le plafond (trait blanc) ;
+  - les objets en attente de livraison, le guide des bureaux et un champ pour envoyer des commandes au serveur
+    (par exemple `!hint Blueprint: Fake Audio Equipment`).
 
 ### DeathLink
 

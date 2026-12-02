@@ -143,6 +143,22 @@ namespace TE2Archipelago.Data
             return locationName != null && locationName.StartsWith("Escape: ");
         }
 
+        /// <summary>"Escape: Swimming With Dolphins  (H.M.P. Offshore)" -> "Swimming With Dolphins".</summary>
+        public static string GetEscapeShortName(string locationName)
+        {
+            string text = locationName.StartsWith("Escape: ") ? locationName.Substring("Escape: ".Length) : locationName;
+            int open = text.LastIndexOf('(');
+            if (open > 0)
+            {
+                text = text.Substring(0, open);
+            }
+            while (text.Contains("  "))
+            {
+                text = text.Replace("  ", " ");
+            }
+            return text.Trim();
+        }
+
         /// <summary>"Escape: Zip It Up (Rattlesnake Springs)" -> "Rattlesnake Springs".</summary>
         public static string GetEscapePrisonName(string locationName)
         {

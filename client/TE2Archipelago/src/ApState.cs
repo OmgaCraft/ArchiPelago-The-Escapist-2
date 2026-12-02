@@ -269,6 +269,18 @@ namespace TE2Archipelago
             }
         }
 
+        /// <summary>Progression d'entraînement (celle qui déclenche les checks), même au-delà du plafond.</summary>
+        public float TrainedValue(ApStat stat)
+        {
+            return Save != null ? GetTrained(stat) : StatRules.BaseStat;
+        }
+
+        /// <summary>Valeur que la stat du jeu doit avoir : progression limitée par le plafond.</summary>
+        public float RealValue(ApStat stat)
+        {
+            return Save != null ? TargetValue(stat) : StatRules.BaseStat;
+        }
+
         public float GetCap(ApStat stat)
         {
             return StatRules.Cap(StepFor(stat), ProgressiveCount(stat));
@@ -522,6 +534,7 @@ namespace TE2Archipelago
             }
             GoalProgress progress = ComputeGoalProgress(justChecked);
             LastGoalProgress = progress;
+            RefreshPrisonSummaries(justChecked);
             if (!Save.GoalSent && progress.Current >= progress.Required)
             {
                 Client.SendGoal();
@@ -529,6 +542,83 @@ namespace TE2Archipelago
                 Save.Save();
                 GameBridge.ShowChat(GameBridge.Colored("Objectif atteint : " + progress.Describe() + " !", GameBridge.ColorGood));
             }
+        }
+
+        /// <summary>Une prison de la partie avec ses évasions (faites ou non), pour l'affichage.</summary>
+        public sealed class PrisonSummary
+        {
+            public PrisonInfo Prison;
+            public readonly List<KeyValuePair<string, bool>> Escapes = new List<KeyValuePair<string, bool>>();
+
+            public int Done
+            {
+                get
+                {
+                    int count = 0;
+                    foreach (KeyValuePair<string, bool> escape in Escapes)
+                    {
+                        if (escape.Value) count++;
+                    }
+                    return count;
+                }
+            }
+
+            /// <summary>S'être évadé au moins une fois de cette prison (n'importe quelle évasion).</summary>
+            public bool Escaped
+            {
+                get { return Done > 0; }
+            }
+        }
+
+        public List<PrisonSummary> PrisonSummaries { get; private set; }
+
+        public int PrisonsEscapedCount
+        {
+            get
+            {
+                int count = 0;
+                if (PrisonSummaries != null)
+                {
+                    foreach (PrisonSummary summary in PrisonSummaries)
+                    {
+                        if (summary.Escaped) count++;
+                    }
+                }
+                return count;
+            }
+        }
+
+        private void RefreshPrisonSummaries(ICollection<long> justChecked)
+        {
+            List<PrisonSummary> list = new List<PrisonSummary>();
+            Dictionary<string, PrisonSummary> byName = new Dictionary<string, PrisonSummary>();
+            foreach (PrisonInfo prison in TE2Data.Prisons)
+            {
+                if (IsPrisonEnabled(prison))
+                {
+                    PrisonSummary summary = new PrisonSummary { Prison = prison };
+                    list.Add(summary);
+                    byName[prison.ApName] = summary;
+                }
+            }
+            List<long> ids = new List<long>(Client.Session.Locations.AllLocations);
+            ids.Sort();
+            ICollection<long> checkedIds = Client.Session.Locations.AllLocationsChecked;
+            foreach (long id in ids)
+            {
+                string name = Client.Session.Locations.GetLocationNameFromId(id, TE2Data.GameName);
+                if (!TE2Data.IsEscapeLocation(name))
+                {
+                    continue;
+                }
+                PrisonSummary summary;
+                if (byName.TryGetValue(TE2Data.GetEscapePrisonName(name), out summary))
+                {
+                    bool done = checkedIds.Contains(id) || (justChecked != null && justChecked.Contains(id));
+                    summary.Escapes.Add(new KeyValuePair<string, bool>(TE2Data.GetEscapeShortName(name), done));
+                }
+            }
+            PrisonSummaries = list;
         }
 
         // ------------------------------------------------------------------ livraisons
