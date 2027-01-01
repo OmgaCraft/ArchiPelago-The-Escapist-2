@@ -235,6 +235,12 @@ vous validez les checks 40, 50, 60 et 70, mais votre Intellect réel reste plafo
   - les objets en attente de livraison, le guide des bureaux et un champ pour envoyer des commandes au serveur
     (par exemple `!hint Blueprint: Fake Audio Equipment`).
 
+### PopTracker automatique
+
+Avec le pack PopTracker connecté au même slot que le jeu, le tracker ouvre tout seul le plan de la prison et de l'étage où vous êtes
+(niveaux, conduits, sous-sol) et revient à la carte générale au menu. Bouton « Suivi automatique » du tracker pour le couper, ou
+`SuiviTracker = false` dans `BepInEx/config/fr.archipelago.te2.cfg` pour que le mod ne publie plus la position.
+
 ### DeathLink
 
 Option **DeathLink** activée (`death_link: true` dans le YAML, ou case cochée dans la fenêtre) : quand vous êtes assommé, tous les joueurs DeathLink de la partie « meurent » ;

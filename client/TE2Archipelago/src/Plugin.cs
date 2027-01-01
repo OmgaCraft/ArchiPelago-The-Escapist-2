@@ -29,6 +29,7 @@ namespace TE2Archipelago
         private ConfigEntry<string> m_Slot;
         private ConfigEntry<string> m_Password;
         private ConfigEntry<bool> m_DeathLink;
+        private ConfigEntry<bool> m_TrackerFollow;
         private ConfigEntry<bool> m_AutoConnect;
         private ConfigEntry<bool> m_VerifyCertificate;
         private ConfigEntry<KeyCode> m_WindowKey;
@@ -57,6 +58,7 @@ namespace TE2Archipelago
             m_Slot = Config.Bind("Connexion", "Slot", "Joueur1", "Nom du slot (champ name du YAML).");
             m_Password = Config.Bind("Connexion", "MotDePasse", string.Empty, "Mot de passe de la room (vide si aucun).");
             m_DeathLink = Config.Bind("Options", "DeathLink", false, "Être assommé envoie un DeathLink ; un DeathLink reçu vous assomme.");
+            m_TrackerFollow = Config.Bind("Options", "SuiviTracker", true, "Publie la prison et l'étage actuels pour que le PopTracker affiche tout seul le bon plan.");
             m_AutoConnect = Config.Bind("Connexion", "ConnexionAuto", false, "Se connecter automatiquement au lancement du jeu avec les paramètres ci-dessus.");
             m_VerifyCertificate = Config.Bind("Connexion", "VerifierCertificat", true, "Vérifier le certificat TLS du serveur (à ne désactiver que pour un serveur privé avec certificat auto-signé).");
             Net.TlsRelay.LogInfo = message => Log.LogInfo(message);
@@ -169,6 +171,10 @@ namespace TE2Archipelago
                 }
             }
             DeskGuide.Update();
+            if (m_TrackerFollow.Value)
+            {
+                TrackerLink.Update();
+            }
         }
 
         public void PushOverlayMessage(string message)

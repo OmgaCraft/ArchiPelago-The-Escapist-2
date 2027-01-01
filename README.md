@@ -42,6 +42,9 @@ The Escapists 2:
 Le tracker est un projet séparé : `Documents/ArchiPelago Lab/PopTracker/The Escapist 2 - Poptracker`. Il lit les noms et
 les IDs de l'APWorld de ce dépôt ; relancer son générateur après tout changement de noms, d'IDs ou de règles.
 
+Le client publie la prison et l'étage du joueur dans le stockage de données Archipelago (`src/TrackerLink.cs`, clé
+`te2_position_<équipe>_<slot>`, valeur `<prison>|<étage>` ou `menu`) pour que le tracker ouvre tout seul le bon plan.
+
 ## Prisons DLC
 
 Six options (`glorious_regime`, `wicked_ward`, `santas_shakedown`, `big_top_breakout`, `dungeons_and_duct_tape`,
